@@ -13,7 +13,6 @@
 - [ ] Phase 2: `header.php` + `footer.php`. Use `webagency_site_logo()` and `webagency_button()` from `inc/template-tags.php`, and add `has-grain` to `body_class`. Then switch `index.php` and the styleguide template to `get_header()` / `get_footer()`.
 - [ ] Phase 2: create `layout.css` (header, menu, footer). The container, section, stack, cluster and grid primitives already live in `base.css`.
 - [ ] Phase 2: vendor GSAP/Lenis and write `motion.js`. Hooks already styled: `[data-magnetic]`, `.card` spotlight via `--mx`/`--my`, `.marquee--animate`, `.glow--float`, `data-count` on `.stat__value`.
-- [ ] To preview Phase 1: activate the theme, create a draft page with the **Styleguide** template, then view it.
 
 ## Session rules (every phase)
 1. Read this file first, then run `git pull`.
@@ -27,7 +26,7 @@
   - [x] `.gitignore`, `.gitattributes` (LF), README, progress.md
   - [x] `style.css` header, `functions.php` (loads `/inc`), `inc/setup.php`, `inc/enqueue.php`, placeholder `index.php`
   - [x] `C:\xampp\htdocs\stt\CLAUDE.md` points new sessions to this file
-  - [ ] Activate the theme in wp-admin (the user does this in Appearance → Themes)
+  - [x] Activate the theme in wp-admin (done by the user, 2026-12-06)
 - [x] **Phase 1: Design system**
   - [x] Logo: `assets/img/logo-dark.svg` (for black), `logo.svg` (original colours), `mark.svg` (knob + globe); `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `site-icon-512.png`
   - [x] `tokens.css`: colours, fluid type scale, spacing, radii, shadows/glows, easing, durations, z-index
@@ -74,8 +73,7 @@
 - 2026-12-06: the styleguide template is standalone (own `<head>`) until Phase 2 adds header/footer.
 
 ## Known issues / TODO
-- Phase 1 visuals were checked by rendering the styleguide through a read-only WP bootstrap (theme switched via filters only, no DB writes) at 1440px and 390px. Re-check in a real browser once the theme is active.
-- Theme not activated yet. The auto-mode classifier blocked direct database access, so activate it manually in wp-admin.
+- Phase 1 visuals were checked by rendering the styleguide through a read-only WP bootstrap (theme switched via filters only, no DB writes) at 1440px and 390px. The user has since checked the styleguide in a real browser with the theme active: approved.
 - XAMPP has no mail server. The contact form (Phase 7) needs WP Mail SMTP or Mailpit for local testing.
 
 ## How to resume
