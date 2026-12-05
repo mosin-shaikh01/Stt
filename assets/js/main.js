@@ -1,0 +1,246 @@
+/**
+ * WebAgency main: full-screen menu, dropdowns, header hide/show.
+ *
+ * No dependencies, so navigation keeps working if the motion stack fails to load.
+ * Talks to motion.js through DOM events:
+ *   webagency:menu  { open: boolean }  fired when the full-screen menu opens or closes
+ */
+(function () {
+	'use strict';
+
+	var root = document.documentElement;
+	var header = document.getElementById('site-header');
+	var menu = document.getElementById('site-menu');
+	var toggle = document.querySelector('[data-menu-toggle]');
+	var desktop = window.matchMedia('(min-width: 64em)');
+	var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+	window.webagency = window.webagency || {};
+
+	function emit(name, detail) {
+		document.dispatchEvent(new CustomEvent('webagency:' + name, { detail: detail }));
+	}
+
+	/* ---------- Full-screen menu ---------- */
+	if (menu && toggle) {
+		var label = toggle.querySelector('.menu-toggle__label');
+		var closeTimer = 0;
+		var isOpen = false;
+
+		Array.prototype.forEach.call(menu.querySelectorAll('.menu--overlay > .menu-item'), function (li, i) {
+			li.style.setProperty('--i', i);
+		});
+
+		var focusables = function () {
+			return [toggle].concat(Array.prototype.slice.call(
+				menu.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+			));
+		};
+
+		var setLabel = function (open) {
+			if (label) {
+				label.textContent = open ? label.getAttribute('data-close') : label.getAttribute('data-open');
+			}
+		};
+
+		var openMenu = function () {
+			if (isOpen) {
+				return;
+			}
+			isOpen = true;
+			window.clearTimeout(closeTimer);
+			menu.hidden = false;
+			void menu.offsetHeight; // Commit the closed state so the clip-path transition runs.
+			menu.classList.add('is-open');
+			root.classList.add('menu-open');
+			toggle.setAttribute('aria-expanded', 'true');
+			setLabel(true);
+			emit('menu', { open: true });
+			var first = menu.querySelector('a[href]');
+			if (first) {
+				first.focus({ preventScroll: true });
+			}
+		};
+
+		var closeMenu = function (returnFocus) {
+			if (!isOpen) {
+				return;
+			}
+			isOpen = false;
+			menu.classList.remove('is-open');
+			root.classList.remove('menu-open');
+			toggle.setAttribute('aria-expanded', 'false');
+			setLabel(false);
+			emit('menu', { open: false });
+			closeTimer = window.setTimeout(function () {
+				menu.hidden = true;
+			}, reduceMotion.matches ? 0 : 900);
+			if (returnFocus) {
+				toggle.focus({ preventScroll: true });
+			}
+		};
+
+		toggle.addEventListener('click', function () {
+			if (isOpen) {
+				closeMenu(false);
+			} else {
+				openMenu();
+			}
+		});
+
+		// Following a link closes the menu (matters for #anchors on the same page).
+		menu.addEventListener('click', function (e) {
+			if (e.target.closest('a[href]')) {
+				closeMenu(false);
+			}
+		});
+
+		document.addEventListener('keydown', function (e) {
+			if (!isOpen) {
+				return;
+			}
+			if ('Escape' === e.key) {
+				closeMenu(true);
+				return;
+			}
+			// Keep Tab inside the toggle + menu while it is open.
+			if ('Tab' === e.key) {
+				var items = focusables();
+				var first = items[0];
+				var last = items[items.length - 1];
+				if (e.shiftKey && document.activeElement === first) {
+					e.preventDefault();
+					last.focus();
+				} else if (!e.shiftKey && document.activeElement === last) {
+					e.preventDefault();
+					first.focus();
+				}
+			}
+		});
+
+		desktop.addEventListener('change', function (e) {
+			if (e.matches) {
+				closeMenu(false);
+			}
+		});
+
+		window.webagency.closeMenu = closeMenu;
+	}
+
+	/* ---------- Desktop dropdowns ---------- */
+	var submenuToggles = document.querySelectorAll('.submenu-toggle');
+
+	var closeSubmenus = function (except) {
+		Array.prototype.forEach.call(submenuToggles, function (btn) {
+			var li = btn.closest('.menu-item');
+			if (li !== except) {
+				btn.setAttribute('aria-expanded', 'false');
+				li.classList.remove('is-open');
+			}
+		});
+	};
+
+	Array.prototype.forEach.call(submenuToggles, function (btn) {
+		btn.addEventListener('click', function () {
+			var li = btn.closest('.menu-item');
+			var open = 'true' !== btn.getAttribute('aria-expanded');
+			closeSubmenus(li);
+			btn.setAttribute('aria-expanded', String(open));
+			li.classList.toggle('is-open', open);
+		});
+	});
+
+	if (submenuToggles.length) {
+		document.addEventListener('click', function (e) {
+			if (!e.target.closest('.menu--bar .menu-item-has-children')) {
+				closeSubmenus(null);
+			}
+		});
+		document.addEventListener('keydown', function (e) {
+			if ('Escape' !== e.key) {
+				return;
+			}
+			var openLi = document.querySelector('.menu--bar .menu-item.is-open');
+			if (openLi) {
+				closeSubmenus(null);
+				var btn = openLi.querySelector('.submenu-toggle');
+				if (btn) {
+					btn.focus();
+				}
+			}
+		});
+		// Keyboard focus leaving a dropdown closes it.
+		document.addEventListener('focusin', function (e) {
+			var li = e.target.closest('.menu--bar .menu-item-has-children');
+			closeSubmenus(li);
+		});
+	}
+
+	/* ---------- Fit text to its box width ([data-fit-text], e.g. the footer wordmark) ---------- */
+	var fitEls = document.querySelectorAll('[data-fit-text]');
+
+	var fitText = function () {
+		Array.prototype.forEach.call(fitEls, function (el) {
+			el.style.fontSize = '100px';
+			var style = window.getComputedStyle(el);
+			var box = el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+			var range = document.createRange();
+			range.selectNodeContents(el);
+			var textWidth = range.getBoundingClientRect().width;
+			if (textWidth > 0 && box > 0) {
+				el.style.fontSize = Math.floor(100 * box / textWidth * 0.99) + 'px';
+			}
+		});
+	};
+
+	if (fitEls.length) {
+		fitText();
+		if (document.fonts && document.fonts.ready) {
+			document.fonts.ready.then(fitText);
+		}
+		var fitTimer = 0;
+		window.addEventListener('resize', function () {
+			window.clearTimeout(fitTimer);
+			fitTimer = window.setTimeout(fitText, 150);
+		});
+	}
+
+	/* ---------- Header: solid after scrolling, hides on the way down ---------- */
+	if (header) {
+		var lastY = window.scrollY;
+		var ticking = false;
+
+		var update = function () {
+			var y = Math.max(0, window.scrollY);
+			var h = header.offsetHeight;
+			var delta = y - lastY;
+
+			header.classList.toggle('is-scrolled', y > 8);
+
+			if (!root.classList.contains('menu-open')) {
+				var busy = header.contains(document.activeElement) || header.querySelector('.menu-item.is-open');
+				if (y > h * 2 && delta > 4 && !busy) {
+					header.classList.add('is-hidden');
+				} else if (delta < -4 || y <= h) {
+					header.classList.remove('is-hidden');
+				}
+			}
+
+			lastY = y;
+			ticking = false;
+		};
+
+		window.addEventListener('scroll', function () {
+			if (!ticking) {
+				ticking = true;
+				window.requestAnimationFrame(update);
+			}
+		}, { passive: true });
+
+		header.addEventListener('focusin', function () {
+			header.classList.remove('is-hidden');
+		});
+
+		update();
+	}
+}());

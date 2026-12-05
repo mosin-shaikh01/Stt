@@ -48,6 +48,31 @@ function webagency_enqueue_assets() {
 		}
 	}
 
+	// Vendored libraries (see assets/vendor/README.md for versions and licences).
+	$vendor = WEBAGENCY_URI . '/assets/vendor/';
+	$defer  = array(
+		'in_footer' => true,
+		'strategy'  => 'defer',
+	);
+	wp_register_style( 'lenis', $vendor . 'lenis/lenis.css', array(), '1.3.30' );
+	wp_register_script( 'gsap', $vendor . 'gsap/gsap.min.js', array(), '3.15.1', $defer );
+	wp_register_script( 'gsap-scrolltrigger', $vendor . 'gsap/ScrollTrigger.min.js', array( 'gsap' ), '3.15.1', $defer );
+	wp_register_script( 'gsap-splittext', $vendor . 'gsap/SplitText.min.js', array( 'gsap' ), '3.15.1', $defer );
+	wp_register_script( 'gsap-flip', $vendor . 'gsap/Flip.min.js', array( 'gsap' ), '3.15.1', $defer ); // Enqueued by the portfolio filter (Phase 5).
+	wp_register_script( 'lenis', $vendor . 'lenis/lenis.min.js', array(), '1.3.30', $defer );
+
+	wp_enqueue_style( 'lenis' );
+
+	// main.js has no dependencies, so navigation works even if the motion stack fails.
+	wp_enqueue_script( 'webagency-main', WEBAGENCY_URI . '/assets/js/main.js', array(), webagency_asset_version( 'assets/js/main.js' ), $defer );
+	wp_enqueue_script(
+		'webagency-motion',
+		WEBAGENCY_URI . '/assets/js/motion.js',
+		array( 'gsap', 'gsap-scrolltrigger', 'gsap-splittext', 'lenis' ),
+		webagency_asset_version( 'assets/js/motion.js' ),
+		$defer
+	);
+
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}
@@ -82,3 +107,28 @@ function webagency_fallback_favicon() {
 	echo '<meta name="theme-color" content="#000000">' . "\n";
 }
 add_action( 'wp_head', 'webagency_fallback_favicon', 2 );
+
+/**
+ * Inline boot script, printed first in <head> so motion states apply before paint.
+ *
+ * Swaps no-js for has-js and, unless the visitor prefers reduced motion, adds:
+ *   motion-ok        CSS may hide [data-reveal] / [data-split] until motion.js shows them
+ *   show-preloader   first page view of the browser session
+ *   is-entering      arrived through a page transition: the overlay starts closed
+ * If motion.js has not added motion-ready after 4s (blocked or failed), the
+ * classes are removed again so all content is visible.
+ */
+function webagency_boot_script() {
+	?>
+<script>
+(function(d,w){var h=d.documentElement,c=['has-js'],s;
+h.classList.remove('no-js');
+if(!(w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches)){c.push('motion-ok');
+try{s=w.sessionStorage;if(s.getItem('wa-transition')){c.push('is-entering');s.removeItem('wa-transition');}else if(!s.getItem('wa-visited')){c.push('show-preloader');}s.setItem('wa-visited','1');}catch(e){}}
+c.forEach(function(k){h.classList.add(k);});
+w.setTimeout(function(){if(!h.classList.contains('motion-ready')){h.classList.remove('motion-ok','show-preloader','is-entering');}},4000);
+})(document,window);
+</script>
+	<?php
+}
+add_action( 'wp_head', 'webagency_boot_script', 0 );

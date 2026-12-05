@@ -20,6 +20,8 @@ $webagency_includes = array(
 	'setup',
 	'enqueue',
 	'template-tags',
+	'walker-nav',
+	'widgets',
 );
 
 foreach ( $webagency_includes as $webagency_file ) {

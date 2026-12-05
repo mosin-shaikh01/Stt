@@ -54,3 +54,15 @@ function webagency_content_width() {
 	$GLOBALS['content_width'] = apply_filters( 'webagency_content_width', 1200 );
 }
 add_action( 'after_setup_theme', 'webagency_content_width', 0 );
+
+/**
+ * Body classes: film grain on every page.
+ *
+ * @param string[] $classes Classes.
+ * @return string[]
+ */
+function webagency_body_classes( $classes ) {
+	$classes[] = 'has-grain';
+	return $classes;
+}
+add_filter( 'body_class', 'webagency_body_classes' );

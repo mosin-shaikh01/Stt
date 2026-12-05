@@ -5,7 +5,7 @@
  * Preview of every design token and component in the WebAgency design system.
  * Assign it to a private or draft page, e.g. "Styleguide".
  *
- * Standalone markup for now: header.php and footer.php arrive in Phase 2.
+ * Uses the theme header and footer, so it also previews the layout shell and motion hooks.
  *
  * @package WebAgency
  */
@@ -51,16 +51,15 @@ $webagency_services = array(
 	array( 'rocket', __( 'Digital Marketing', 'webagency' ), __( 'SEO, content and paid campaigns that turn traffic into qualified leads.', 'webagency' ) ),
 	array( 'chart', __( 'Growth &amp; Analytics', 'webagency' ), __( 'Tracking, dashboards and CRO experiments so every decision has data behind it.', 'webagency' ) ),
 );
-?>
-<!doctype html>
-<html <?php language_attributes(); ?>>
-<head>
-	<meta charset="<?php bloginfo( 'charset' ); ?>">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="robots" content="noindex, nofollow">
-	<?php wp_head(); ?>
+
+// Keep the styleguide out of search engines and add its page-only styles.
+add_filter( 'wp_robots', 'wp_robots_no_robots' );
+add_action(
+	'wp_head',
+	static function () {
+		?>
 	<style>
-		.sg-nav { position: sticky; top: 0; z-index: var(--z-header); backdrop-filter: blur(12px); background: rgba(0,0,0,.7); border-bottom: 1px solid var(--c-border); }
+		.sg-nav { position: sticky; top: 0; z-index: calc(var(--z-header) - 1); backdrop-filter: blur(12px); background: rgba(0,0,0,.7); border-bottom: 1px solid var(--c-border); }
 		.sg-nav .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); min-height: 4.5rem; }
 		.sg-nav ul { display: flex; flex-wrap: wrap; gap: var(--space-4); font-size: var(--fs-xs); }
 		.sg-nav a { color: var(--c-text-muted); text-decoration: none; }
@@ -83,14 +82,18 @@ $webagency_services = array(
 		.sg-scale { display: grid; gap: var(--space-2); }
 		.sg-spacer { height: 1rem; background: var(--gradient-brand); border-radius: 2px; }
 	</style>
-</head>
-<body <?php body_class( 'has-grain' ); ?>>
-<?php wp_body_open(); ?>
-<a class="skip-link screen-reader-text" href="#main"><?php esc_html_e( 'Skip to content', 'webagency' ); ?></a>
+		<?php
+	}
+);
+
+get_header();
+?>
+
+<main id="main" class="site-main">
 
 <nav class="sg-nav" aria-label="<?php esc_attr_e( 'Styleguide sections', 'webagency' ); ?>">
 	<div class="container">
-		<?php webagency_site_logo(); ?>
+		<span class="sg-label"><?php esc_html_e( 'Styleguide', 'webagency' ); ?></span>
 		<ul class="list-reset">
 			<li><a href="#brand"><?php esc_html_e( 'Brand', 'webagency' ); ?></a></li>
 			<li><a href="#colour"><?php esc_html_e( 'Colour', 'webagency' ); ?></a></li>
@@ -103,17 +106,15 @@ $webagency_services = array(
 	</div>
 </nav>
 
-<main id="main">
-
 	<!-- Hero -->
 	<section class="section has-glow">
 		<span class="glow glow--violet glow--float" style="top:-20%;right:-10%;"></span>
 		<span class="glow glow--cyan glow--float" style="bottom:-30%;left:-15%;animation-delay:-6s;"></span>
 		<div class="container stack" style="--stack-gap: var(--space-8);">
-			<span class="eyebrow"><?php esc_html_e( 'Design system v1', 'webagency' ); ?></span>
-			<h1 class="display"><?php esc_html_e( 'We switch brands', 'webagency' ); ?> <span class="text-gradient"><?php esc_html_e( 'to tech.', 'webagency' ); ?></span></h1>
-			<p class="lede"><?php esc_html_e( 'Tokens, type, colour and components for the Switch To Techs theme. Everything here is built from tokens.css.', 'webagency' ); ?></p>
-			<div class="cluster">
+			<span class="eyebrow" data-reveal><?php esc_html_e( 'Design system v1', 'webagency' ); ?></span>
+			<h1 class="display" data-split="words"><?php esc_html_e( 'We switch brands', 'webagency' ); ?> <span class="text-gradient"><?php esc_html_e( 'to tech.', 'webagency' ); ?></span></h1>
+			<p class="lede" data-reveal data-reveal-delay="0.2"><?php esc_html_e( 'Tokens, type, colour and components for the Switch To Techs theme. Everything here is built from tokens.css.', 'webagency' ); ?></p>
+			<div class="cluster" data-reveal="stagger">
 				<?php
 				webagency_button( __( 'Start a project', 'webagency' ), '#buttons', array( 'size' => 'lg', 'icon' => 'arrow-up-right', 'magnetic' => true ) );
 				webagency_button( __( 'See our work', 'webagency' ), '#cards', array( 'variant' => 'outline', 'size' => 'lg' ) );
@@ -270,13 +271,13 @@ $webagency_services = array(
 		<div class="container">
 			<div class="section-head section-head--split">
 				<span class="eyebrow"><?php esc_html_e( 'What we do', 'webagency' ); ?></span>
-				<h2 class="section-head__title"><?php esc_html_e( 'Services built to', 'webagency' ); ?> <span class="text-gradient"><?php esc_html_e( 'grow you', 'webagency' ); ?></span></h2>
+				<h2 class="section-head__title" data-split><?php esc_html_e( 'Services built to', 'webagency' ); ?> <span class="text-gradient"><?php esc_html_e( 'grow you', 'webagency' ); ?></span></h2>
 				<div class="section-head__aside">
 					<p class="section-head__lede"><?php esc_html_e( 'Section heading, split variant: title on the left, lede and action on the right.', 'webagency' ); ?></p>
 					<?php webagency_button( __( 'All services', 'webagency' ), '#cards', array( 'variant' => 'outline', 'size' => 'sm', 'icon' => 'arrow-up-right' ) ); ?>
 				</div>
 			</div>
-			<div class="sg-cols-4">
+			<div class="sg-cols-4" data-reveal="stagger">
 				<?php foreach ( $webagency_services as $webagency_i => $webagency_service ) : ?>
 					<article class="card card--glow">
 						<div class="cluster" style="justify-content:space-between;">
@@ -295,7 +296,7 @@ $webagency_services = array(
 
 			<div class="sg-cols-2" style="margin-top: var(--space-16);">
 				<article class="card">
-					<div class="card__media" style="background: var(--gradient-brand-diag);"></div>
+					<div class="card__media" style="background: var(--gradient-brand-diag);" data-cursor="View"></div>
 					<ul class="tag-list"><li><span class="tag">Web</span></li><li><span class="tag">E-commerce</span></li></ul>
 					<h3 class="card__title"><a href="#cards"><?php esc_html_e( 'Portfolio card with media', 'webagency' ); ?></a></h3>
 					<p class="card__text"><?php esc_html_e( 'The image zooms on hover. The title link covers the whole card.', 'webagency' ); ?></p>
@@ -377,6 +378,7 @@ $webagency_services = array(
 			</div>
 			<div class="sg-glows has-glow bg-grid">
 				<span class="glow glow--brand glow--float" style="top:-30%;left:20%;"></span>
+				<span class="glow glow--cyan" style="bottom:-40%;right:0;" data-speed="0.4"></span>
 				<p class="h3"><?php esc_html_e( 'Glow blobs sit behind content', 'webagency' ); ?></p>
 			</div>
 			<hr class="divider divider--brand">
@@ -396,6 +398,5 @@ $webagency_services = array(
 
 </main>
 
-<?php wp_footer(); ?>
-</body>
-</html>
+<?php
+get_footer();

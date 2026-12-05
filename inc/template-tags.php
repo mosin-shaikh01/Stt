@@ -30,6 +30,17 @@ function webagency_get_icon( $name, $class = '' ) {
 		'mail'           => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
 		'phone'          => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
 		'check'          => '<path d="m5 12 5 5L20 7"/>',
+		'chevron-down'   => '<path d="m6 9 6 6 6-6"/>',
+		'map-pin'        => '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+		// Social (simple stroke drawings that match the set above).
+		'linkedin'       => '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.25v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/>',
+		'instagram'      => '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>',
+		'x'              => '<path d="M4 4h4.5L20 20h-4.5L4 4ZM4 20l6.6-6.6M20 4l-6.6 6.6"/>',
+		'facebook'       => '<path d="M14 21v-7.5h3l.5-3.5H14V8.2c0-1 .4-1.7 1.8-1.7h1.8V3.4A21 21 0 0 0 15 3.2c-2.6 0-4.4 1.6-4.4 4.5V10H7.6v3.5h3V21"/>',
+		'github'         => '<path d="M9 19c-4 1.4-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
+		'youtube'        => '<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z"/>',
+		'dribbble'       => '<circle cx="12" cy="12" r="9"/><path d="M8.6 3.7c3.6 4.3 5.6 9.4 6.4 16.6M3.1 10.6c5.7.4 11.3-1 15.2-5M5.6 18.4c3.4-4.4 8.8-6 15.2-4.3"/>',
+		'behance'        => '<path d="M3 6h5a3 3 0 0 1 0 6H3V6Zm0 6h5.5a3 3 0 0 1 0 6H3v-6ZM15 7h5M14 14.5h7a3.5 3.5 0 1 0-1 2.5"/>',
 	);
 
 	if ( ! isset( $paths[ $name ] ) ) {
@@ -176,5 +187,43 @@ function webagency_site_logo( $class = '' ) {
 		esc_attr( $classes ),
 		esc_url( webagency_logo_url( 'dark' ) ),
 		esc_attr( get_bloginfo( 'name', 'display' ) )
+	);
+}
+
+/**
+ * Contact details shown in the header menu and footer.
+ *
+ * Placeholder values until Phase 3 moves them to the Customizer. Filter with
+ * 'webagency_contact_info'. Empty values are not shown.
+ *
+ * @return array{email:string,phone:string,address:string}
+ */
+function webagency_contact_info() {
+	$host = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+	return apply_filters(
+		'webagency_contact_info',
+		array(
+			'email'   => 'hello@' . preg_replace( '/^www\./', '', $host ),
+			'phone'   => '',
+			'address' => '',
+		)
+	);
+}
+
+/**
+ * The main call to action (header button, menu and footer CTA band).
+ *
+ * Links to a page with the slug "contact" when one exists. Filter with 'webagency_cta'.
+ *
+ * @return array{label:string,url:string}
+ */
+function webagency_cta() {
+	$contact = get_page_by_path( 'contact' );
+	return apply_filters(
+		'webagency_cta',
+		array(
+			'label' => __( 'Start a project', 'webagency' ),
+			'url'   => $contact ? get_permalink( $contact ) : home_url( '/contact/' ),
+		)
 	);
 }
