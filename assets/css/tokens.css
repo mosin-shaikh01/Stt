@@ -1,0 +1,156 @@
+/**
+ * WebAgency design tokens.
+ *
+ * Every colour, size, curve and duration used by the theme lives here.
+ * Other stylesheets reference these custom properties only, never raw values.
+ *
+ * Brand colours were sampled from the Switch To Techs logo (design/STT-logo.jpg):
+ *   text gradient  #10B8CC (cyan) -> #3D7FDC (blue) -> #7038E5 (violet)
+ *   globe          #A394F2 (lavender) -> #3E7FC6 (blue)
+ * On a black canvas they are nudged brighter so they keep their punch.
+ */
+
+:root {
+	color-scheme: dark;
+
+	/* ---------- Brand ---------- */
+	--c-cyan: #14c2cf;
+	--c-cyan-300: #5eead4;
+	--c-cyan-400: #22d3ee;
+	--c-blue: #3b82f6;
+	--c-blue-400: #60a5fa;
+	--c-violet: #7c3aed;
+	--c-violet-400: #8b5cf6;
+	--c-lavender: #a78bfa;
+	--c-navy: #213443; /* logo toggle */
+
+	--gradient-brand: linear-gradient(90deg, var(--c-cyan) 0%, var(--c-blue) 50%, var(--c-violet) 100%);
+	--gradient-brand-bright: linear-gradient(90deg, var(--c-cyan-400) 0%, var(--c-blue-400) 50%, var(--c-violet-400) 100%);
+	--gradient-brand-diag: linear-gradient(135deg, var(--c-cyan) 0%, var(--c-blue) 50%, var(--c-violet) 100%);
+	--gradient-globe: linear-gradient(200deg, var(--c-lavender) 0%, #3b7fc4 100%);
+
+	/* ---------- Neutrals (full black) ---------- */
+	--c-bg: #000;
+	--c-surface-1: #0a0a0a;
+	--c-surface-2: #111;
+	--c-surface-3: #1a1a1a;
+	--c-border: rgba(255, 255, 255, 0.08);
+	--c-border-strong: rgba(255, 255, 255, 0.16);
+	--c-stroke: rgba(255, 255, 255, 0.45); /* outlined display text */
+	--c-text: #fff;
+	--c-text-muted: #a1a1a1; /* 8.0:1 on #000 */
+	--c-text-subtle: #737373; /* 4.6:1 on #000, use for meta text only */
+	--c-overlay: rgba(0, 0, 0, 0.72);
+
+	/* ---------- Semantic ---------- */
+	--c-accent: var(--c-cyan-400);
+	--c-link: var(--c-cyan-400);
+	--c-link-hover: var(--c-lavender);
+	--c-focus: var(--c-cyan-400);
+	--c-selection: rgba(59, 130, 246, 0.45);
+	--c-success: #34d399;
+	--c-warning: #fbbf24;
+	--c-error: #f87171;
+
+	/* ---------- Typography ---------- */
+	--font-display: "Syne", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--font-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
+
+	--fw-regular: 400;
+	--fw-medium: 500;
+	--fw-semibold: 600;
+	--fw-bold: 700;
+	--fw-display: 700;
+	--fw-display-heavy: 800;
+
+	/*
+	 * Fluid type scale: min at 360px viewport, max at 1440px viewport.
+	 * slope = (max - min) / (1440 - 360); intercept = min - slope * 360.
+	 */
+	--fs-xs: clamp(0.75rem, 0.7292rem + 0.0926vw, 0.8125rem);    /* 12 -> 13 */
+	--fs-sm: clamp(0.875rem, 0.8542rem + 0.0926vw, 0.9375rem);   /* 14 -> 15 */
+	--fs-base: clamp(1rem, 0.9583rem + 0.1852vw, 1.125rem);      /* 16 -> 18 */
+	--fs-md: clamp(1.125rem, 1.0417rem + 0.3704vw, 1.375rem);    /* 18 -> 22 */
+	--fs-lg: clamp(1.25rem, 1.0833rem + 0.7407vw, 1.75rem);      /* 20 -> 28 */
+	--fs-xl: clamp(1.5rem, 1.2083rem + 1.2963vw, 2.375rem);      /* 24 -> 38 */
+	--fs-2xl: clamp(1.875rem, 1.3333rem + 2.4074vw, 3.5rem);     /* 30 -> 56 */
+	--fs-3xl: clamp(2.25rem, 1.375rem + 3.8889vw, 4.875rem);     /* 36 -> 78 */
+	--fs-4xl: clamp(2.75rem, 1.4167rem + 5.9259vw, 6.75rem);     /* 44 -> 108 */
+	--fs-display: clamp(3.25rem, 1.2083rem + 9.0741vw, 9.375rem); /* 52 -> 150 */
+
+	--lh-tight: 0.95;
+	--lh-heading: 1.08;
+	--lh-snug: 1.3;
+	--lh-body: 1.65;
+
+	--ls-display: -0.035em;
+	--ls-heading: -0.02em;
+	--ls-eyebrow: 0.16em;
+
+	--measure: 68ch;
+
+	/* ---------- Spacing (4px base, fluid at the large end) ---------- */
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-5: 1.25rem;
+	--space-6: 1.5rem;
+	--space-8: 2rem;
+	--space-10: 2.5rem;
+	--space-12: 3rem;
+	--space-16: clamp(3rem, 2.6667rem + 1.4815vw, 4rem);
+	--space-20: clamp(3.5rem, 3rem + 2.2222vw, 5rem);
+	--space-24: clamp(4rem, 3.3333rem + 2.963vw, 6rem);
+	--space-32: clamp(5rem, 4rem + 4.4444vw, 8rem);
+
+	--section-y: var(--space-32);
+	--gutter: clamp(1.25rem, 0.6667rem + 2.5926vw, 3rem);
+	--container: 80rem;      /* 1280px */
+	--container-wide: 96rem; /* 1536px */
+	--container-narrow: 48rem;
+
+	/* ---------- Radii ---------- */
+	--radius-xs: 4px;
+	--radius-sm: 8px;
+	--radius-md: 14px;
+	--radius-lg: 22px;
+	--radius-xl: 32px;
+	--radius-pill: 999px;
+
+	/* ---------- Shadows and glows ---------- */
+	--shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 40px -20px rgba(0, 0, 0, 0.8);
+	--glow-cyan: 0 0 40px -6px rgba(34, 211, 238, 0.55);
+	--glow-violet: 0 0 48px -6px rgba(139, 92, 246, 0.55);
+	--glow-brand: 0 10px 40px -10px rgba(59, 130, 246, 0.6);
+
+	/* ---------- Motion ---------- */
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);      /* expo-ish out, the default */
+	--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+	--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+	--ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+
+	--dur-fast: 160ms;
+	--dur-base: 280ms;
+	--dur-slow: 520ms;
+	--dur-slower: 900ms;
+
+	/* ---------- Layers ---------- */
+	--z-below: -1;
+	--z-raised: 10;
+	--z-header: 100;
+	--z-menu: 200;
+	--z-cursor: 900;
+	--z-grain: 950;
+	--z-preloader: 1000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--dur-fast: 0ms;
+		--dur-base: 0ms;
+		--dur-slow: 0ms;
+		--dur-slower: 0ms;
+	}
+}

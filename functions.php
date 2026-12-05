@@ -19,6 +19,7 @@ define( 'WEBAGENCY_URI', get_template_directory_uri() );
 $webagency_includes = array(
 	'setup',
 	'enqueue',
+	'template-tags',
 );
 
 foreach ( $webagency_includes as $webagency_file ) {

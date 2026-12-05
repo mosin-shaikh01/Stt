@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="194 10 163 163" role="img" aria-labelledby="stt-mark-title"><title id="stt-mark-title">Switch To Techs</title><defs>
+<linearGradient id="stt-mark-t" x1="404" y1="0" x2="878" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#10B8CC"/><stop offset=".5" stop-color="#3B7FDC"/><stop offset="1" stop-color="#7038E5"/></linearGradient>
+<linearGradient id="stt-mark-g" x1="300" y1="45" x2="250" y2="139" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#A78BFA"/><stop offset=".55" stop-color="#8B8CE6"/><stop offset="1" stop-color="#3B7FC4"/></linearGradient>
+</defs><circle cx="275.5" cy="91.5" r="81.5" fill="#fff"/><g fill="none" stroke="url(#stt-mark-g)" stroke-width="6" stroke-linecap="round">
+<circle cx="275.5" cy="92" r="47"/>
+<ellipse cx="275.5" cy="92" rx="20" ry="47" transform="rotate(12 275.5 92)"/>
+<ellipse cx="275.5" cy="92" rx="64" ry="20" transform="rotate(13 275.5 92)"/>
+</g></svg>
