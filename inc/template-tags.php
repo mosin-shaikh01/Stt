@@ -193,19 +193,18 @@ function webagency_site_logo( $class = '' ) {
 /**
  * Contact details shown in the header menu and footer.
  *
- * Placeholder values until Phase 3 moves them to the Customizer. Filter with
+ * Set in Appearance → Customize → Theme Options → Contact details. Filter with
  * 'webagency_contact_info'. Empty values are not shown.
  *
  * @return array{email:string,phone:string,address:string}
  */
 function webagency_contact_info() {
-	$host = (string) wp_parse_url( home_url(), PHP_URL_HOST );
 	return apply_filters(
 		'webagency_contact_info',
 		array(
-			'email'   => 'hello@' . preg_replace( '/^www\./', '', $host ),
-			'phone'   => '',
-			'address' => '',
+			'email'   => (string) webagency_option( 'webagency_email' ),
+			'phone'   => (string) webagency_option( 'webagency_phone' ),
+			'address' => (string) webagency_option( 'webagency_address' ),
 		)
 	);
 }
@@ -213,17 +212,30 @@ function webagency_contact_info() {
 /**
  * The main call to action (header button, menu and footer CTA band).
  *
- * Links to a page with the slug "contact" when one exists. Filter with 'webagency_cta'.
+ * Set in Appearance → Customize → Theme Options → Call to action. URL order: custom
+ * URL, chosen page, the page with the slug "contact", then /contact/. Filter with
+ * 'webagency_cta'.
  *
  * @return array{label:string,url:string}
  */
 function webagency_cta() {
-	$contact = get_page_by_path( 'contact' );
+	$label = trim( (string) webagency_option( 'webagency_cta_label' ) );
+	$url   = (string) webagency_option( 'webagency_cta_url' );
+	$page  = (int) webagency_option( 'webagency_cta_page' );
+
+	if ( ! $url && $page && 'publish' === get_post_status( $page ) ) {
+		$url = get_permalink( $page );
+	}
+	if ( ! $url ) {
+		$contact = get_page_by_path( 'contact' );
+		$url     = $contact ? get_permalink( $contact ) : home_url( '/contact/' );
+	}
+
 	return apply_filters(
 		'webagency_cta',
 		array(
-			'label' => __( 'Start a project', 'webagency' ),
-			'url'   => $contact ? get_permalink( $contact ) : home_url( '/contact/' ),
+			'label' => '' !== $label ? $label : __( 'Start a project', 'webagency' ),
+			'url'   => $url,
 		)
 	);
 }

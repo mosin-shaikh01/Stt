@@ -85,7 +85,7 @@ $webagency_tagline = get_bloginfo( 'description', 'display' );
 								<li><?php webagency_icon( 'phone' ); ?><a href="<?php echo esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $webagency_contact['phone'] ) ); ?>"><?php echo esc_html( $webagency_contact['phone'] ); ?></a></li>
 							<?php endif; ?>
 							<?php if ( $webagency_contact['address'] ) : ?>
-								<li><?php webagency_icon( 'map-pin' ); ?><span><?php echo esc_html( $webagency_contact['address'] ); ?></span></li>
+								<li><?php webagency_icon( 'map-pin' ); ?><span><?php echo nl2br( esc_html( $webagency_contact['address'] ) ); ?></span></li>
 							<?php endif; ?>
 						</ul>
 					</section>

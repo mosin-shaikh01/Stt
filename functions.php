@@ -19,9 +19,14 @@ define( 'WEBAGENCY_URI', get_template_directory_uri() );
 $webagency_includes = array(
 	'setup',
 	'enqueue',
+	'customizer',
 	'template-tags',
 	'walker-nav',
 	'widgets',
+	'post-types',
+	'acf',
+	'acf-helpers',
+	'admin-notices',
 );
 
 foreach ( $webagency_includes as $webagency_file ) {

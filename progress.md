@@ -6,14 +6,13 @@
 - Brand assets (outside the repo): `C:\xampp\htdocs\stt\design\` contains `STT-logo.jpg`, `Switch To Techs New logo.jpg` and `fav-logo.jpg`
 
 ## Current status
-- **Current phase:** 3, Content model. **State:** not started
-- **Last session:** 2026-12-06. Phase 2 done: header/footer, full-screen menu, walker, widgets, layout.css + motion.css, vendored GSAP 3.15.1 + Lenis 1.3.30, motion.js + main.js.
+- **Current phase:** 4, Home page. **State:** not started
+- **Last session:** 2026-12-06. Phase 3 done: CPTs + taxonomy, ACF Local JSON field groups, field helpers with ACF-off fallback, Customizer (contact + CTA), ACF-missing notice, demo content and menus.
 
 ## Next steps (start here)
-- [ ] Phase 3: `inc/post-types.php` (`service`, `portfolio` + `portfolio_category`, `testimonial`, `team_member`); flush rewrite rules on theme switch.
-- [ ] Phase 3: ACF field groups in `acf-json/`, `inc/acf.php`, `inc/acf-helpers.php` with a `webagency_field()` fallback when ACF is off.
-- [ ] Phase 3: `inc/customizer.php`. Replace the placeholders behind the `webagency_contact_info` and `webagency_cta` filters (`inc/template-tags.php`) with Customizer values (email, phone, address, CTA label/URL); socials stay in the Social menu.
-- [ ] Phase 3: `inc/admin-notices.php` (ACF missing), then demo content locally. Assign menus to Primary / Footer / Social (none are assigned yet, so the page-list fallback shows).
+- [ ] Phase 4: `front-page.php` (the demo "Home" page is already the static front page; "Blog" is the posts page) assembling `template-parts/home/{hero,marquee,services,work,process,stats,testimonials,cta,latest-posts}.php`, plus `assets/css/sections.css`.
+- [ ] Phase 4: services section = `service` posts by `menu_order` with `service_icon` + excerpt; work section = `portfolio` with `project_featured` (3 demo projects are featured), pinned horizontal scroll; testimonials = `testimonial` posts by `menu_order`; process can reuse the four `service_step_*` labels or its own copy.
+- [ ] Phase 4: per-section on/off toggles. ACF free has no options page, so use a field group on the front page (location: page type == front page) or Customizer checkboxes; decide and log it.
 
 ## Session rules (every phase)
 1. Read this file first, then run `git pull`.
@@ -45,11 +44,12 @@
   - [x] `assets/js/main.js`: menu toggle (focus trap, Esc, focus return), dropdowns, header hide/show, `[data-fit-text]`
   - [x] `layout.css` (header, menus, footer) and `motion.css` (reveal start states, preloader, transition, cursor)
   - [x] `index.php` and the styleguide now use `get_header()` / `get_footer()`
-- [ ] **Phase 3: Content model**
-  - [ ] `inc/post-types.php`: `service` (/services/), `portfolio` (/work/) + `portfolio_category`, `testimonial`, `team_member`
-  - [ ] ACF field groups in `acf-json/`, plus `inc/acf.php` and `inc/acf-helpers.php` (`webagency_field()` fallback)
-  - [ ] `inc/customizer.php` (contact, social, CTA), `inc/admin-notices.php` (ACF missing)
-  - [ ] Demo content locally
+- [x] **Phase 3: Content model**
+  - [x] `inc/post-types.php`: `service` (/services/), `portfolio` (/work/) + `portfolio_category` (/work-category/<slug>/), `testimonial` and `team_member` (admin-only, no URLs); rewrite flush on theme switch and on `WEBAGENCY_REWRITE_VERSION` change; services archive ordered by `menu_order`
+  - [x] ACF Local JSON in `acf-json/` (`group_webagency_{service,portfolio,testimonial,team}`), `inc/acf.php` (load/save paths), `inc/acf-helpers.php` (`webagency_field()`, `_lines()`, `_rows()`, `webagency_rich_field()`, `webagency_field_post_ids()`)
+  - [x] `inc/customizer.php` (Theme Options → Contact details / Call to action, footer CTA toggle), `inc/admin-notices.php` (ACF missing, install/activate link, per-user dismiss)
+  - [x] Demo content locally via `C:
+mpp\htdocs\stt	ools\demo-content.php` (outside the repo) and menus assigned to Primary / Footer / Social
 - [ ] **Phase 4: Home page**: hero, marquee, services, work (pinned horizontal), process, stats, testimonials, CTA, latest posts
 - [ ] **Phase 5: Services and Portfolio**: archives, singles, Flip filter, case-study layout
 - [ ] **Phase 6: Blog**: index/archive/search/single, comments, sidebar, pagination, 404
@@ -79,13 +79,26 @@
 - 2026-12-06 (Phase 2): page transitions are a plain overlay plus a normal page load (no PJAX), so WordPress plugins and admin-bar behaviour are unaffected. They're skipped for other origins, hash/same-page links, `target`, `download`, `wp-admin`/`wp-login`, files, `#wpadminbar`, `[data-no-transition]` and inside iframes (Customizer).
 - 2026-12-06 (Phase 2): `main.js` has no dependencies, so navigation still works if the GSAP/Lenis bundle fails. The two scripts talk through `webagency:menu` / `webagency:ready` events and `window.webagency` (`.lenis`, `.ready`, `.closeMenu`).
 - 2026-12-06 (Phase 2): templates own `<main id="main" class="site-main">`. `.site-main` clears the fixed header; add `.site-main--flush` for heroes that sit under it.
-- 2026-12-06 (Phase 2): contact details and the CTA come from `webagency_contact_info()` / `webagency_cta()` (filterable placeholders: `hello@<host>`, CTA → `/contact/`) until the Customizer arrives in Phase 3. Hide the footer CTA band with the `webagency_show_footer_cta` filter.
+- 2026-12-06 (Phase 2): contact details and the CTA come from `webagency_contact_info()` / `webagency_cta()` (filterable placeholders: `hello@<host>`, CTA → `/contact/`) until the Customizer arrives in Phase 3. Hide the footer CTA band with the `webagency_show_footer_cta` filter. (Superseded in Phase 3: values now come from the Customizer; the filters still apply.)
+
+- 2026-12-06 (Phase 3): field names are prefixed by type (`service_`, `project_`, `testimonial_`, `team_`) and stored under the same meta key, so `webagency_field()` reads raw post meta when ACF is off. Without ACF, values come back unformatted (true/false is `'1'`, numbers and IDs are strings, WYSIWYG gets `wpautop()` in `webagency_rich_field()`), so templates should cast.
+- 2026-12-06 (Phase 3): repeating data without a repeater: lists are one-per-line textareas (`service_features`, read with `webagency_field_lines()`); grouped items are numbered fields (`service_step_{1-4}_{title,text}`, `project_result_{1-3}_{value,label}`, read with `webagency_field_rows()`). The project gallery is a native `[gallery]` in the content.
+- 2026-12-06 (Phase 3): portfolio taxonomy slug is `work-category` (not `work/category`) to avoid clashing with project slugs under `/work/`.
+- 2026-12-06 (Phase 3): `testimonial` and `team_member` are `public => false` (no single pages or archives); they are pulled into sections. Title = name, content = quote/bio, featured image = photo.
+- 2026-12-06 (Phase 3): ACF field groups are edited in wp-admin and saved back to `acf-json/` (only keys starting `group_webagency_`). Commit the JSON after editing. The JSON was first generated by a script (kept in the session scratchpad only), so `modified` is a fixed timestamp.
+- 2026-12-06 (Phase 3): Customizer settings are theme mods: `webagency_email` (default `hello@<host>`), `webagency_phone`, `webagency_address`, `webagency_cta_label`, `webagency_cta_page`, `webagency_cta_url` (overrides the page), `webagency_footer_cta`. Read them with `webagency_option()`. Socials stay in the Social Links menu.
 
 ## Known issues / TODO
 - Phase 1 visuals were checked by rendering the styleguide through a read-only WP bootstrap (theme switched via filters only, no DB writes) at 1440px and 390px. The user has since checked the styleguide in a real browser with the theme active: approved.
 - Phase 2 was verified in headless Edge (puppeteer-core, scratchpad only) at 1440px and 390px: no console errors, no horizontal overflow, preloader, entry/leave transition, menu open/Esc/focus return, reduced motion (no Lenis/cursor, nothing hidden) and JS off (nothing hidden). The Chrome extension was not connected, so please check by hand in a real browser, especially the cursor, magnetic buttons and smooth scroll.
 - Gotcha: `components.css` loads after `layout.css`, so layout rules that override `.btn` need extra specificity (see `.site-header .site-header__cta`).
 - Gotcha: `background-clip: text` doesn't paint into SplitText's inline-block pieces. `motion.css` re-applies the gradient on `.split-word` / `.split-char` inside `.text-gradient`.
+- Demo content: 4 pages (Home = front page, About, Contact, Blog = posts page), 4 services, 6 projects in 4 categories (3 featured), 4 testimonials, 4 team members, 3 posts, GD placeholder images, menus "Demo Primary/Footer/Social", and a demo phone/address in the Customizer (replace them). Every item is tagged `_webagency_demo`; remove it all with `php C:/tools/wp-cli/wp-cli.phar eval-file tools/demo-content.php remove` from `C:
+mpp\htdocs\stt`. Creating it takes ~6 minutes (image sizes).
+- WP-CLI is at `C:	ools\wp-cli\wp-cli.phar`; run it as `C:
+mpp\php\php.exe C:/tools/wp-cli/wp-cli.phar …` from `C:
+mpp\htdocs\stt`.
+- Until Phase 4–7 add templates, every new URL (/services/, /work/, pages) renders through the placeholder `index.php`.
 - XAMPP has no mail server. The contact form (Phase 7) needs WP Mail SMTP or Mailpit for local testing.
 
 ## How to resume

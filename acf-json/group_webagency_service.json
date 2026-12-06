@@ -1,0 +1,312 @@
+{
+	"key": "group_webagency_service",
+	"title": "Service details",
+	"fields": [
+		{
+			"key": "field_wa_tab_service_card",
+			"label": "Card",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "top",
+			"endpoint": 0
+		},
+		{
+			"key": "field_wa_service_icon",
+			"label": "Icon",
+			"name": "service_icon",
+			"aria-label": "",
+			"type": "select",
+			"instructions": "Shown on service cards.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "33",
+				"class": "",
+				"id": ""
+			},
+			"choices": {
+				"code": "Code",
+				"palette": "Palette (design)",
+				"rocket": "Rocket (launch / growth)",
+				"chart": "Chart (SEO / analytics)",
+				"globe": "Globe (web)",
+				"mail": "Mail",
+				"phone": "Phone"
+			},
+			"default_value": "code",
+			"return_format": "value",
+			"multiple": 0,
+			"allow_null": 0,
+			"ui": 0,
+			"ajax": 0,
+			"placeholder": ""
+		},
+		{
+			"key": "field_wa_service_tagline",
+			"label": "Tagline",
+			"name": "service_tagline",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "One line under the title on the service page. The excerpt is used for cards.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "67",
+				"class": "",
+				"id": ""
+			},
+			"maxlength": 120,
+			"placeholder": "Websites that load fast and convert."
+		},
+		{
+			"key": "field_wa_service_features",
+			"label": "What’s included",
+			"name": "service_features",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "One item per line.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"rows": 6,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": "Discovery workshop\nUX wireframes\nResponsive build"
+		},
+		{
+			"key": "field_wa_service_price",
+			"label": "Starting price",
+			"name": "service_price",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "Optional, e.g. “From £2,500”.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"maxlength": 40
+		},
+		{
+			"key": "field_wa_service_timeline",
+			"label": "Typical timeline",
+			"name": "service_timeline",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "Optional, e.g. “4–6 weeks”.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"maxlength": 40
+		},
+		{
+			"key": "field_wa_tab_service_process",
+			"label": "Process",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "top",
+			"endpoint": 0
+		},
+		{
+			"key": "field_wa_service_process_msg",
+			"label": "Process steps",
+			"name": "",
+			"aria-label": "",
+			"type": "message",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Up to four steps shown on the service page. Leave a step’s title empty to hide it.",
+			"new_lines": "wpautop",
+			"esc_html": 0
+		},
+		{
+			"key": "field_wa_service_step_1_title",
+			"label": "Step 1 title",
+			"name": "service_step_1_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "35",
+				"class": "",
+				"id": ""
+			},
+			"maxlength": 60
+		},
+		{
+			"key": "field_wa_service_step_1_text",
+			"label": "Step 1 text",
+			"name": "service_step_1_text",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "65",
+				"class": "",
+				"id": ""
+			},
+			"rows": 2,
+			"new_lines": "",
+			"maxlength": 240
+		},
+		{
+			"key": "field_wa_service_step_2_title",
+			"label": "Step 2 title",
+			"name": "service_step_2_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "35",
+				"class": "",
+				"id": ""
+			},
+			"maxlength": 60
+		},
+		{
+			"key": "field_wa_service_step_2_text",
+			"label": "Step 2 text",
+			"name": "service_step_2_text",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "65",
+				"class": "",
+				"id": ""
+			},
+			"rows": 2,
+			"new_lines": "",
+			"maxlength": 240
+		},
+		{
+			"key": "field_wa_service_step_3_title",
+			"label": "Step 3 title",
+			"name": "service_step_3_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "35",
+				"class": "",
+				"id": ""
+			},
+			"maxlength": 60
+		},
+		{
+			"key": "field_wa_service_step_3_text",
+			"label": "Step 3 text",
+			"name": "service_step_3_text",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "65",
+				"class": "",
+				"id": ""
+			},
+			"rows": 2,
+			"new_lines": "",
+			"maxlength": 240
+		},
+		{
+			"key": "field_wa_service_step_4_title",
+			"label": "Step 4 title",
+			"name": "service_step_4_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "35",
+				"class": "",
+				"id": ""
+			},
+			"maxlength": 60
+		},
+		{
+			"key": "field_wa_service_step_4_text",
+			"label": "Step 4 text",
+			"name": "service_step_4_text",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "65",
+				"class": "",
+				"id": ""
+			},
+			"rows": 2,
+			"new_lines": "",
+			"maxlength": 240
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "post_type",
+				"operator": "==",
+				"value": "service"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "acf_after_title",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "Icon, features, price and process for a service.",
+	"show_in_rest": 0,
+	"modified": 1765065600
+}

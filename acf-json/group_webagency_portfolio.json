@@ -1,0 +1,383 @@
+{
+	"key": "group_webagency_portfolio",
+	"title": "Project details",
+	"fields": [
+		{
+			"key": "field_wa_tab_project_overview",
+			"label": "Overview",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "top",
+			"endpoint": 0
+		},
+		{
+			"key": "field_wa_project_tagline",
+			"label": "Tagline",
+			"name": "project_tagline",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "One or two sentences under the title in the case-study hero.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"rows": 2,
+			"new_lines": "",
+			"maxlength": 220
+		},
+		{
+			"key": "field_wa_project_client",
+			"label": "Client",
+			"name": "project_client",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "34",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_project_year",
+			"label": "Year",
+			"name": "project_year",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "33",
+				"class": "",
+				"id": ""
+			},
+			"maxlength": 10,
+			"placeholder": "2026"
+		},
+		{
+			"key": "field_wa_project_url",
+			"label": "Live site",
+			"name": "project_url",
+			"aria-label": "",
+			"type": "url",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "33",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "https://"
+		},
+		{
+			"key": "field_wa_project_services",
+			"label": "Services",
+			"name": "project_services",
+			"aria-label": "",
+			"type": "relationship",
+			"instructions": "Services used on this project.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "67",
+				"class": "",
+				"id": ""
+			},
+			"post_type": [
+				"service"
+			],
+			"post_status": [
+				"publish"
+			],
+			"taxonomy": "",
+			"filters": [
+				"search"
+			],
+			"return_format": "id",
+			"min": "",
+			"max": "",
+			"elements": "",
+			"bidirectional": 0,
+			"bidirectional_target": []
+		},
+		{
+			"key": "field_wa_project_accent",
+			"label": "Accent colour",
+			"name": "project_accent",
+			"aria-label": "",
+			"type": "color_picker",
+			"instructions": "Tints the glow on the case study. Optional.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "33",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"enable_opacity": 0,
+			"return_format": "string"
+		},
+		{
+			"key": "field_wa_project_featured",
+			"label": "Featured",
+			"name": "project_featured",
+			"aria-label": "",
+			"type": "true_false",
+			"instructions": "Show in the home page work showcase.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Feature on the home page",
+			"default_value": 0,
+			"ui": 1,
+			"ui_on_text": "",
+			"ui_off_text": ""
+		},
+		{
+			"key": "field_wa_tab_project_story",
+			"label": "Case study",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "top",
+			"endpoint": 0
+		},
+		{
+			"key": "field_wa_project_challenge",
+			"label": "The challenge",
+			"name": "project_challenge",
+			"aria-label": "",
+			"type": "wysiwyg",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"tabs": "all",
+			"toolbar": "basic",
+			"media_upload": 0,
+			"delay": 1,
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_project_solution",
+			"label": "Our approach",
+			"name": "project_solution",
+			"aria-label": "",
+			"type": "wysiwyg",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"tabs": "all",
+			"toolbar": "basic",
+			"media_upload": 0,
+			"delay": 1,
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_project_gallery_msg",
+			"label": "Gallery",
+			"name": "",
+			"aria-label": "",
+			"type": "message",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Add the project gallery in the main content editor (Add Media → Create Gallery). The case-study template reveals it image by image.",
+			"new_lines": "wpautop",
+			"esc_html": 0
+		},
+		{
+			"key": "field_wa_tab_project_results",
+			"label": "Results",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "top",
+			"endpoint": 0
+		},
+		{
+			"key": "field_wa_project_results_msg",
+			"label": "Results",
+			"name": "",
+			"aria-label": "",
+			"type": "message",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Up to three headline numbers, e.g. “+180%” / “organic traffic”. Leave a value empty to hide it.",
+			"new_lines": "wpautop",
+			"esc_html": 0
+		},
+		{
+			"key": "field_wa_project_result_1_value",
+			"label": "Result 1 value",
+			"name": "project_result_1_value",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "35",
+				"class": "",
+				"id": ""
+			},
+			"maxlength": 16
+		},
+		{
+			"key": "field_wa_project_result_1_label",
+			"label": "Result 1 label",
+			"name": "project_result_1_label",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "65",
+				"class": "",
+				"id": ""
+			},
+			"maxlength": 60
+		},
+		{
+			"key": "field_wa_project_result_2_value",
+			"label": "Result 2 value",
+			"name": "project_result_2_value",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "35",
+				"class": "",
+				"id": ""
+			},
+			"maxlength": 16
+		},
+		{
+			"key": "field_wa_project_result_2_label",
+			"label": "Result 2 label",
+			"name": "project_result_2_label",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "65",
+				"class": "",
+				"id": ""
+			},
+			"maxlength": 60
+		},
+		{
+			"key": "field_wa_project_result_3_value",
+			"label": "Result 3 value",
+			"name": "project_result_3_value",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "35",
+				"class": "",
+				"id": ""
+			},
+			"maxlength": 16
+		},
+		{
+			"key": "field_wa_project_result_3_label",
+			"label": "Result 3 label",
+			"name": "project_result_3_label",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "65",
+				"class": "",
+				"id": ""
+			},
+			"maxlength": 60
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "post_type",
+				"operator": "==",
+				"value": "portfolio"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "acf_after_title",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "Case-study meta, story and results.",
+	"show_in_rest": 0,
+	"modified": 1765065600
+}

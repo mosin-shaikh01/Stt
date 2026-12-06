@@ -1,0 +1,104 @@
+{
+	"key": "group_webagency_team",
+	"title": "Team member details",
+	"fields": [
+		{
+			"key": "field_wa_team_role",
+			"label": "Role",
+			"name": "team_role",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "Lead Designer"
+		},
+		{
+			"key": "field_wa_team_linkedin",
+			"label": "LinkedIn",
+			"name": "team_linkedin",
+			"aria-label": "",
+			"type": "url",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "https://www.linkedin.com/in/…"
+		},
+		{
+			"key": "field_wa_team_x",
+			"label": "X / Twitter",
+			"name": "team_x",
+			"aria-label": "",
+			"type": "url",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "https://x.com/…"
+		},
+		{
+			"key": "field_wa_team_website",
+			"label": "Website / portfolio",
+			"name": "team_website",
+			"aria-label": "",
+			"type": "url",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "https://"
+		},
+		{
+			"key": "field_wa_team_email",
+			"label": "Email",
+			"name": "team_email",
+			"aria-label": "",
+			"type": "email",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			}
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "post_type",
+				"operator": "==",
+				"value": "team_member"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "acf_after_title",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "Role and links.",
+	"show_in_rest": 0,
+	"modified": 1765065600
+}
