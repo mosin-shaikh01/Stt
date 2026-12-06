@@ -10,8 +10,8 @@
 - **Last session:** 2026-12-06. Phase 6 done: posts page, archives, search, single post with comments and share links, sidebar, pagination, 404, default page template and a real `index.php` fallback.
 
 ## Next steps (start here)
-- [ ] Phase 6: `home.php` (posts page), `archive.php`, `search.php`, `single.php` (+ comments template, `comments.php`), `sidebar.php` (`sidebar-1`), pagination, `404.php`. Reuse `template-parts/page-hero.php` for the listing heroes and `.card` + `.home-posts` card styles from the home page.
-- [ ] Phase 6: `index.php` is still the placeholder fallback; replace it with a proper generic loop.
+- [ ] Phase 7: `page-templates/template-about.php` (story, values, team grid from `team_member`, maybe stats/testimonials reuse). Default pages now use `page.php` (hero + featured image + narrow prose), so the About page already renders; the template replaces that layout.
+- [ ] Phase 7: Contact polish (map embed, FAQ if wanted). Reuse `template-parts/page-hero.php`.
 
 ## Session rules (every phase)
 1. Read this file first, then run `git pull`.
