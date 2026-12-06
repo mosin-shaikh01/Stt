@@ -55,7 +55,7 @@ $webagency_lede = (string) webagency_page_field( 'about_team_text' );
 					<div class="team-card__frame">
 						<figure class="team-card__media">
 							<?php if ( has_post_thumbnail() ) : ?>
-								<?php the_post_thumbnail( 'large', array( 'sizes' => '(min-width: 75em) 22vw, (min-width: 40em) 45vw, 100vw', 'alt' => '' ) ); ?>
+								<?php the_post_thumbnail( 'large', array( 'sizes' => '(min-width: 75em) 22vw, (min-width: 40em) 45vw, 100vw', 'alt' => '', 'loading' => 'lazy' ) ); ?>
 							<?php else : ?>
 								<span class="team-card__initial" aria-hidden="true"><?php echo esc_html( mb_substr( $webagency_name, 0, 1 ) ); ?></span>
 							<?php endif; ?>

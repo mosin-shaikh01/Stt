@@ -50,7 +50,7 @@ if ( ! $webagency_quotes->have_posts() ) {
 					<blockquote class="quote-card__text"><?php echo wp_kses_post( wpautop( get_the_content() ) ); ?></blockquote>
 					<figcaption class="quote-card__author">
 						<?php if ( has_post_thumbnail() ) : ?>
-							<?php the_post_thumbnail( 'thumbnail', array( 'class' => 'quote-card__avatar', 'alt' => '' ) ); ?>
+							<?php the_post_thumbnail( 'thumbnail', array( 'class' => 'quote-card__avatar', 'alt' => '', 'loading' => 'lazy' ) ); ?>
 						<?php else : ?>
 							<span class="quote-card__avatar" aria-hidden="true"></span>
 						<?php endif; ?>

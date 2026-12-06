@@ -8,6 +8,7 @@
  *   sizes    string  sizes attribute
  *   heading  string  h2|h3 (default h3)
  *   words    int     excerpt length in words (default 16)
+ *   loading  string  lazy|eager (default lazy; eager for cards in the first screen)
  *
  * @package WebAgency
  */
@@ -22,6 +23,7 @@ $webagency_card = wp_parse_args(
 		'sizes'   => '(min-width: 60em) 50vw, 92vw',
 		'heading' => 'h3',
 		'words'   => 16,
+		'loading' => 'lazy',
 	)
 );
 $webagency_tag   = 'h2' === $webagency_card['heading'] ? 'h2' : 'h3';
@@ -35,8 +37,9 @@ $webagency_year  = (string) webagency_field( 'project_year' );
 			the_post_thumbnail(
 				$webagency_card['size'],
 				array(
-					'sizes' => $webagency_card['sizes'],
-					'alt'   => '',
+					'sizes'   => $webagency_card['sizes'],
+					'alt'     => '',
+					'loading' => 'eager' === $webagency_card['loading'] ? 'eager' : 'lazy',
 				)
 			);
 		}

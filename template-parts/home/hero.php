@@ -66,7 +66,7 @@ $webagency_badge     = (string) webagency_home( 'home_hero_badge_value' );
 			<a class="home-hero__spin" href="#home-next" data-magnetic="0.3" data-no-transition>
 				<svg class="home-hero__spin-text" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
 					<defs><path id="home-hero-circle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
-					<text><textPath href="#home-hero-circle"><?php echo esc_html( str_repeat( __( 'Scroll to explore', 'webagency' ) . ' · ', 2 ) ); ?></textPath></text>
+					<text><textPath href="#home-hero-circle" textLength="288" lengthAdjust="spacing"><?php echo esc_html( str_repeat( __( 'Scroll to explore', 'webagency' ) . ' · ', 2 ) ); ?></textPath></text>
 				</svg>
 				<span class="home-hero__spin-icon"><?php webagency_icon( 'arrow-down' ); ?></span>
 				<span class="screen-reader-text"><?php esc_html_e( 'Scroll to the next section', 'webagency' ); ?></span>

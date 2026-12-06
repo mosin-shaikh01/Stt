@@ -42,9 +42,9 @@ function webagency_post_type_labels( $singular, $plural, $extra = array() ) {
 			/* translators: %s: singular post type name. */
 			'new_item'              => sprintf( __( 'New %s', 'webagency' ), $singular ),
 			/* translators: %s: singular post type name. */
-			'view_item'             => sprintf( __( 'View %s', 'webagency' ), $singular ),
+			'view_item'             => sprintf( _x( 'View %s', 'single item', 'webagency' ), $singular ),
 			/* translators: %s: plural post type name. */
-			'view_items'            => sprintf( __( 'View %s', 'webagency' ), $plural ),
+			'view_items'            => sprintf( _x( 'View %s', 'all items', 'webagency' ), $plural ),
 			/* translators: %s: plural post type name. */
 			'search_items'          => sprintf( __( 'Search %s', 'webagency' ), $plural ),
 			/* translators: %s: plural post type name (lowercase). */

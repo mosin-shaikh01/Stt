@@ -28,5 +28,52 @@
 
 Templates read fields with `webagency_field()`, `webagency_field_lines()`, `webagency_field_rows()`, `webagency_rich_field()` and `webagency_field_post_ids()` (`inc/acf-helpers.php`), which fall back to post meta when ACF is off.
 
+## Requirements
+- WordPress 6.5+ (tested up to 7.1), PHP 8.0+.
+- Recommended plugins: **Advanced Custom Fields** (free) for the editing screens and **Contact Form 7** for the contact form. The theme works without both: pages show the default copy and any values already saved, and the contact page shows the email/phone/address only.
+- For real email from CF7, an SMTP plugin (e.g. WP Mail SMTP). Remove `demo_mode: on` from the form's Additional Settings once mail works.
+
+## Theme options
+**Appearance → Customize → Theme Options**
+- *Contact details*: email, phone, address, contact form, “Show a map”, “Map location” (empty means the address).
+- *Call to action*: header/footer button label, target page or custom URL, footer CTA band on/off.
+
+Menus: **Primary**, **Footer** and **Social Links** (social icons are picked by the link's domain). Widgets: **Blog Sidebar** (adds a third column on single posts when used) and **Footer 1–3** (themed defaults show while empty).
+
+## Motion
+GSAP and Lenis are loaded from `assets/vendor/` (see its README for versions and licences). Templates opt in with data attributes, handled by `assets/js/motion.js`:
+
+| Attribute | Effect |
+|---|---|
+| `data-reveal` (`="up"`, `"fade"`, …), `data-reveal-delay` | Fade/slide in on scroll |
+| `data-split` | Split heading lines/words and reveal them |
+| `data-clip` | Image wipe reveal |
+| `data-speed` | Parallax |
+| `data-count` | Count up to the number in the text |
+| `data-magnetic`, `data-cursor` | Magnetic hover and cursor label |
+| `data-horizontal` + `data-horizontal-track` | Pinned sideways scroll at ≥ 60em |
+| `data-scrub-line` | Line that draws with scroll |
+| `data-no-transition` | Link skips the page transition |
+
+All content is visible without JavaScript. With `prefers-reduced-motion: reduce` there is no smooth scroll, cursor, parallax or pinning, and reveals are not used. If motion.js fails or takes more than 4 seconds, everything is shown.
+
+## Accessibility
+Skip link, visible focus styles, a keyboard-operable menu (focus trap, Esc, focus returns to the toggle), labelled social/share links, one `h1` per page, `aria-live` count on the work filter, native `<details>` FAQ, and a click-to-load map that does not contact Google until it is asked to.
+
+## Translation
+Text domain `webagency`. The template is `languages/webagency.pot`. Regenerate it with:
+```
+wp i18n make-pot . languages/webagency.pot --slug=webagency --domain=webagency --exclude=node_modules,assets/vendor
+```
+
+## Credits and licences
+- Theme code: GPL v2 or later.
+- Fonts: Syne and Inter (SIL OFL 1.1, `assets/fonts/OFL-*.txt`), self-hosted.
+- GSAP 3.15.1: GSAP Standard “no charge” licence (not GPL, fine for this client theme but not for a WordPress.org listing). Lenis 1.3.30: MIT.
+- `screenshot.jpg` shows the demo content, including Pexels photo #12899191 (Pexels licence). Demo photos are credited in each attachment's caption and are not shipped with the theme.
+
+## Changelog
+- **1.0.0** (2026-12-06): first release. Design system, layout shell and motion, Services/Portfolio/Testimonials/Team, home, services and work, blog, About and Contact templates, QA pass.
+
 ## Development
 The theme is built in phases. **Read [`progress.md`](progress.md) first.** It tracks the current phase, next steps and every decision.

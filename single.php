@@ -114,7 +114,7 @@ while ( have_posts() ) :
 
 				<?php if ( $webagency_bio ) : ?>
 					<section class="card author-box" aria-label="<?php esc_attr_e( 'About the author', 'webagency' ); ?>">
-						<?php echo get_avatar( get_the_author_meta( 'ID' ), 80, '', '', array( 'class' => 'author-box__avatar' ) ); ?>
+						<?php echo get_avatar( get_the_author_meta( 'ID' ), 80, '', '', array( 'class' => 'author-box__avatar', 'loading' => 'lazy' ) ); ?>
 						<div class="author-box__body">
 							<p class="author-box__label"><?php esc_html_e( 'About the author', 'webagency' ); ?></p>
 							<h2 class="author-box__name"><?php the_author_posts_link(); ?></h2>

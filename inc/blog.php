@@ -242,7 +242,7 @@ function webagency_comment( $comment, $args, $depth ) {
 	<li id="comment-<?php comment_ID(); ?>" <?php comment_class( $is_author ? 'comment--author' : '', $comment ); ?>>
 		<article class="comment__body">
 			<header class="comment__head">
-				<?php echo get_avatar( $comment, 48, '', '', array( 'class' => 'comment__avatar' ) ); ?>
+				<?php echo get_avatar( $comment, 48, '', '', array( 'class' => 'comment__avatar', 'loading' => 'lazy' ) ); ?>
 				<div>
 					<span class="comment__name"><?php comment_author_link( $comment ); ?></span>
 					<?php if ( $is_author ) : ?>

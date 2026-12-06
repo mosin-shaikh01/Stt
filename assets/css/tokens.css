@@ -39,7 +39,7 @@
 	--c-stroke: rgba(255, 255, 255, 0.45); /* outlined display text */
 	--c-text: #fff;
 	--c-text-muted: #a1a1a1; /* 8.0:1 on #000 */
-	--c-text-subtle: #737373; /* 4.6:1 on #000, use for meta text only */
+	--c-text-subtle: #7c7c7c; /* 5.0:1 on #000, 4.5:1 on surface-2 (#111); meta text only */
 	--c-overlay: rgba(0, 0, 0, 0.72);
 
 	/* ---------- Semantic ---------- */

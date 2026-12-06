@@ -177,7 +177,10 @@ while ( have_posts() ) :
 								$webagency_image,
 								$webagency_wide ? 'webagency-hero' : 'webagency-wide',
 								false,
-								array( 'sizes' => $webagency_wide ? '(min-width: 96rem) 96rem, 100vw' : '(min-width: 48em) 50vw, 100vw' )
+								array(
+									'sizes'   => $webagency_wide ? '(min-width: 96rem) 96rem, 100vw' : '(min-width: 48em) 50vw, 100vw',
+									'loading' => 'lazy',
+								)
 							);
 							?>
 						</div>
@@ -201,7 +204,7 @@ while ( have_posts() ) :
 					<blockquote class="case-quote__text"><?php echo wp_kses_post( wpautop( $webagency_quote->post_content ) ); ?></blockquote>
 					<figcaption class="quote-card__author">
 						<?php if ( has_post_thumbnail( $webagency_quote ) ) : ?>
-							<?php echo get_the_post_thumbnail( $webagency_quote, 'thumbnail', array( 'class' => 'quote-card__avatar', 'alt' => '' ) ); ?>
+							<?php echo get_the_post_thumbnail( $webagency_quote, 'thumbnail', array( 'class' => 'quote-card__avatar', 'alt' => '', 'loading' => 'lazy' ) ); ?>
 						<?php endif; ?>
 						<span>
 							<span class="quote-card__name"><?php echo esc_html( get_the_title( $webagency_quote ) ); ?></span>
@@ -219,7 +222,7 @@ while ( have_posts() ) :
 		<nav class="case-next" aria-label="<?php esc_attr_e( 'Next project', 'webagency' ); ?>">
 			<a class="case-next__link" href="<?php echo esc_url( get_permalink( $webagency_next ) ); ?>" data-cursor="<?php esc_attr_e( 'Next', 'webagency' ); ?>">
 				<?php if ( has_post_thumbnail( $webagency_next ) ) : ?>
-					<span class="case-next__media" aria-hidden="true"><?php echo get_the_post_thumbnail( $webagency_next, 'webagency-hero', array( 'alt' => '', 'sizes' => '100vw' ) ); ?></span>
+					<span class="case-next__media" aria-hidden="true"><?php echo get_the_post_thumbnail( $webagency_next, 'webagency-hero', array( 'alt' => '', 'sizes' => '100vw', 'loading' => 'lazy' ) ); ?></span>
 				<?php endif; ?>
 				<span class="container container--wide case-next__inner">
 					<span class="eyebrow"><?php esc_html_e( 'Next project', 'webagency' ); ?></span>

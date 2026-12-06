@@ -19,6 +19,7 @@ function webagency_setup() {
 	add_theme_support( 'responsive-embeds' );
 	add_theme_support( 'align-wide' );
 	add_theme_support( 'editor-styles' );
+	add_editor_style( 'assets/css/editor-style.css' );
 	add_theme_support(
 		'html5',
 		array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' )
@@ -42,6 +43,7 @@ function webagency_setup() {
 	);
 
 	add_image_size( 'webagency-card', 800, 600, true );
+	add_image_size( 'webagency-wide-sm', 800, 450, true ); // Smaller 16:9 for srcset on phones.
 	add_image_size( 'webagency-wide', 1600, 900, true );
 	add_image_size( 'webagency-hero', 1920, 1080, true );
 }

@@ -443,12 +443,28 @@ pre {
 	margin-inline: auto;
 }
 
-.wp-caption,
+.wp-caption {
+	max-width: 100%;
+}
+
+.wp-caption-text,
+.gallery-caption,
 .wp-block-image figcaption,
 figcaption {
 	color: var(--c-text-subtle);
 	font-size: var(--fs-sm);
 	margin-top: var(--space-2);
+}
+
+/* Sticky posts and post-author comments are styled in blog.css (.post-card, .comment--author);
+   these hooks keep the core classes covered when a plugin outputs its own markup. */
+.sticky {
+	position: relative;
+}
+
+.bypostauthor > .comment-body {
+	border-left: 2px solid var(--c-blue);
+	padding-left: var(--space-4);
 }
 
 /* ---------- Reduced motion ---------- */

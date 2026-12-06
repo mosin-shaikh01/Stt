@@ -91,7 +91,7 @@ get_header();
 						$webagency_shown = ! $webagency_current || in_array( $webagency_current->slug, $webagency_slugs, true );
 						?>
 						<li class="work-grid__item" data-categories="<?php echo esc_attr( implode( ' ', $webagency_slugs ) ); ?>"<?php echo $webagency_shown ? '' : ' hidden'; ?>>
-							<?php get_template_part( 'template-parts/cards/work-card', null, array( 'heading' => 'h2' ) ); ?>
+							<?php get_template_part( 'template-parts/cards/work-card', null, array( 'heading' => 'h2', 'loading' => $webagency_grid->current_post < 2 ? 'eager' : 'lazy' ) ); ?>
 						</li>
 						<?php
 					endwhile;
