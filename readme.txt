@@ -47,13 +47,12 @@ It was made for personal use on one website. It registers its own post types and
 
 == Changelog ==
 
-= Unreleased =
-* Light theme with a header toggle; dark stays the default.
-* Theme author set to Mosin Shaikh, copyright notice and readme.txt added.
-* Fix: the footer "Start a project" button label was invisible on hover.
-
 = 1.0.0 - 2026-12-06 =
-* First release: design system, layout shell and motion, Services/Portfolio/Testimonials/Team, home, services and work, blog, About and Contact templates, QA pass.
+* Design system, layout shell and motion, Services/Portfolio/Testimonials/Team, home, services and work, blog, About and Contact templates, QA pass.
+* Meta description fallback when no SEO plugin is active.
+* Light theme with a header toggle; dark stays the default.
+* Fix: the footer "Start a project" button label was invisible on hover.
+* Author Mosin Shaikh, copyright notice and readme.txt.
 
 == Copyright ==
 
