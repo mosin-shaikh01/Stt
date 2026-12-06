@@ -32,6 +32,7 @@ $webagency_includes = array(
 	'portfolio',
 	'blog',
 	'pages',
+	'seo',
 );
 
 foreach ( $webagency_includes as $webagency_file ) {
