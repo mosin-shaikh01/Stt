@@ -38,7 +38,7 @@ function webagency_enqueue_style( $handle, $relative, $deps = array() ) {
  */
 function webagency_enqueue_assets() {
 	// CSS layers, loaded in order (files are added in later phases).
-	$styles = array( 'tokens', 'base', 'layout', 'components', 'sections', 'archive', 'blog', 'motion' );
+	$styles = array( 'tokens', 'base', 'layout', 'components', 'sections', 'archive', 'blog', 'pages', 'motion' );
 	$prev   = array();
 	foreach ( $styles as $name ) {
 		$handle = 'webagency-' . $name;

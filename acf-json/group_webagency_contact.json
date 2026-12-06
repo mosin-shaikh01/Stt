@@ -1,0 +1,559 @@
+{
+	"key": "group_webagency_contact",
+	"title": "Contact page",
+	"fields": [
+		{
+			"key": "field_wa_contact_intro_msg",
+			"label": "About this page",
+			"name": "",
+			"aria-label": "",
+			"type": "message",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Empty fields use the theme’s default text (shown greyed out). The intro under the headline is the page content. Email, phone, address, the map location and the form are set in Appearance → Customize → Theme Options → Contact details.",
+			"new_lines": "wpautop",
+			"esc_html": 0
+		},
+		{
+			"key": "field_wa_tab_contact_hero",
+			"label": "Hero & form",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "left",
+			"endpoint": 0
+		},
+		{
+			"key": "field_wa_contact_hero_title",
+			"label": "Headline",
+			"name": "contact_hero_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "60",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_contact_hero_highlight",
+			"label": "Headline highlight (gradient)",
+			"name": "contact_hero_highlight",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_contact_form_title",
+			"label": "Form heading",
+			"name": "contact_form_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_tab_contact_map",
+			"label": "Map",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "left",
+			"endpoint": 0
+		},
+		{
+			"key": "field_wa_contact_show_map",
+			"label": "Show “Map”",
+			"name": "contact_show_map",
+			"aria-label": "",
+			"type": "true_false",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Show this section",
+			"default_value": 1,
+			"ui": 1,
+			"ui_on_text": "",
+			"ui_off_text": ""
+		},
+		{
+			"key": "field_wa_contact_map_title",
+			"label": "Heading",
+			"name": "contact_map_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_tab_contact_faq",
+			"label": "FAQ",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "left",
+			"endpoint": 0
+		},
+		{
+			"key": "field_wa_contact_show_faq",
+			"label": "Show “FAQ”",
+			"name": "contact_show_faq",
+			"aria-label": "",
+			"type": "true_false",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Show this section",
+			"default_value": 1,
+			"ui": 1,
+			"ui_on_text": "",
+			"ui_off_text": ""
+		},
+		{
+			"key": "field_wa_contact_faq_eyebrow",
+			"label": "Eyebrow",
+			"name": "contact_faq_eyebrow",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_contact_faq_title",
+			"label": "Heading",
+			"name": "contact_faq_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "60",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_contact_faq_highlight",
+			"label": "Heading highlight (gradient)",
+			"name": "contact_faq_highlight",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_contact_faq_text",
+			"label": "Intro text",
+			"name": "contact_faq_text",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"rows": 2,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_contact_faq_msg",
+			"label": "Questions",
+			"name": "",
+			"aria-label": "",
+			"type": "message",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Up to six questions. A question shows when both fields are filled (or left at the default). To remove a default question, type a single dash (-) in its question field.",
+			"new_lines": "wpautop",
+			"esc_html": 0
+		},
+		{
+			"key": "field_wa_contact_faq_1_question",
+			"label": "Question 1",
+			"name": "contact_faq_1_question",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_contact_faq_1_answer",
+			"label": "Answer 1",
+			"name": "contact_faq_1_answer",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "60",
+				"class": "",
+				"id": ""
+			},
+			"rows": 3,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_contact_faq_2_question",
+			"label": "Question 2",
+			"name": "contact_faq_2_question",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_contact_faq_2_answer",
+			"label": "Answer 2",
+			"name": "contact_faq_2_answer",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "60",
+				"class": "",
+				"id": ""
+			},
+			"rows": 3,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_contact_faq_3_question",
+			"label": "Question 3",
+			"name": "contact_faq_3_question",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_contact_faq_3_answer",
+			"label": "Answer 3",
+			"name": "contact_faq_3_answer",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "60",
+				"class": "",
+				"id": ""
+			},
+			"rows": 3,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_contact_faq_4_question",
+			"label": "Question 4",
+			"name": "contact_faq_4_question",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_contact_faq_4_answer",
+			"label": "Answer 4",
+			"name": "contact_faq_4_answer",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "60",
+				"class": "",
+				"id": ""
+			},
+			"rows": 3,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_contact_faq_5_question",
+			"label": "Question 5",
+			"name": "contact_faq_5_question",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_contact_faq_5_answer",
+			"label": "Answer 5",
+			"name": "contact_faq_5_answer",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "60",
+				"class": "",
+				"id": ""
+			},
+			"rows": 3,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_contact_faq_6_question",
+			"label": "Question 6",
+			"name": "contact_faq_6_question",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_contact_faq_6_answer",
+			"label": "Answer 6",
+			"name": "contact_faq_6_answer",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "60",
+				"class": "",
+				"id": ""
+			},
+			"rows": 3,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": "",
+			"default_value": ""
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "page_template",
+				"operator": "==",
+				"value": "page-templates/template-contact.php"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": [
+		"discussion",
+		"comments",
+		"format",
+		"categories",
+		"tags",
+		"send-trackbacks"
+	],
+	"active": true,
+	"description": "Contact page template: headings, map and FAQ.",
+	"show_in_rest": 0,
+	"modified": 1765065600
+}

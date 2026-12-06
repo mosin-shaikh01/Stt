@@ -286,4 +286,26 @@
 			document.body.removeChild(field);
 		}
 	});
+
+	/* =========================================================
+	   [data-map-frame]: click-to-load map. The Google iframe is
+	   only created after the visitor asks for it.
+	   ========================================================= */
+	document.addEventListener('click', function (e) {
+		var btn = e.target.closest ? e.target.closest('[data-map-load]') : null;
+		var frame = btn ? btn.closest('[data-map-frame]') : null;
+		if (!frame || frame.classList.contains('is-loaded')) {
+			return;
+		}
+		var iframe = document.createElement('iframe');
+		iframe.src = frame.getAttribute('data-map-src');
+		iframe.title = frame.getAttribute('data-map-title') || 'Map';
+		iframe.className = 'contact-map__iframe';
+		iframe.setAttribute('loading', 'lazy');
+		iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+		iframe.setAttribute('allowfullscreen', '');
+		frame.appendChild(iframe);
+		frame.classList.add('is-loaded');
+		iframe.focus();
+	});
 }());

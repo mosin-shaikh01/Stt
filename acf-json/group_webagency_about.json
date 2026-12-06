@@ -1,0 +1,934 @@
+{
+	"key": "group_webagency_about",
+	"title": "About page",
+	"fields": [
+		{
+			"key": "field_wa_about_intro_msg",
+			"label": "About this page",
+			"name": "",
+			"aria-label": "",
+			"type": "message",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Each tab is one section, top to bottom. Empty fields use the theme’s default text (shown greyed out). The story text is the page content above, and its image is the featured image.",
+			"new_lines": "wpautop",
+			"esc_html": 0
+		},
+		{
+			"key": "field_wa_tab_about_hero",
+			"label": "Hero",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "left",
+			"endpoint": 0
+		},
+		{
+			"key": "field_wa_about_hero_title",
+			"label": "Headline",
+			"name": "about_hero_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "60",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_about_hero_highlight",
+			"label": "Headline highlight (gradient)",
+			"name": "about_hero_highlight",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_about_hero_text",
+			"label": "Intro text",
+			"name": "about_hero_text",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "Used when the page has no excerpt.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"rows": 3,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_tab_about_story",
+			"label": "Our story",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "left",
+			"endpoint": 0
+		},
+		{
+			"key": "field_wa_about_show_story",
+			"label": "Show “Our story”",
+			"name": "about_show_story",
+			"aria-label": "",
+			"type": "true_false",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Show this section",
+			"default_value": 1,
+			"ui": 1,
+			"ui_on_text": "",
+			"ui_off_text": ""
+		},
+		{
+			"key": "field_wa_about_story_eyebrow",
+			"label": "Eyebrow",
+			"name": "about_story_eyebrow",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_about_story_title",
+			"label": "Heading",
+			"name": "about_story_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "60",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_about_story_highlight",
+			"label": "Heading highlight (gradient)",
+			"name": "about_story_highlight",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_about_story_badge_value",
+			"label": "Badge value",
+			"name": "about_story_badge_value",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_about_story_badge_label",
+			"label": "Badge label",
+			"name": "about_story_badge_label",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "60",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_tab_about_values",
+			"label": "Values",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "left",
+			"endpoint": 0
+		},
+		{
+			"key": "field_wa_about_show_values",
+			"label": "Show “Values”",
+			"name": "about_show_values",
+			"aria-label": "",
+			"type": "true_false",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Show this section",
+			"default_value": 1,
+			"ui": 1,
+			"ui_on_text": "",
+			"ui_off_text": ""
+		},
+		{
+			"key": "field_wa_about_values_eyebrow",
+			"label": "Eyebrow",
+			"name": "about_values_eyebrow",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_about_values_title",
+			"label": "Heading",
+			"name": "about_values_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "60",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_about_values_highlight",
+			"label": "Heading highlight (gradient)",
+			"name": "about_values_highlight",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_about_values_text",
+			"label": "Intro text",
+			"name": "about_values_text",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"rows": 2,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_about_value_1_icon",
+			"label": "Value 1: icon",
+			"name": "about_value_1_icon",
+			"aria-label": "",
+			"type": "select",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "20",
+				"class": "",
+				"id": ""
+			},
+			"choices": {
+				"sparkle": "Sparkle",
+				"chart": "Chart",
+				"clock": "Clock",
+				"rocket": "Rocket",
+				"code": "Code",
+				"palette": "Palette",
+				"globe": "Globe",
+				"check": "Check",
+				"search": "Search",
+				"link": "Link",
+				"mail": "Mail",
+				"phone": "Phone",
+				"map-pin": "Map pin"
+			},
+			"default_value": "sparkle",
+			"return_format": "value",
+			"multiple": 0,
+			"allow_null": 1,
+			"ui": 0,
+			"ajax": 0,
+			"placeholder": ""
+		},
+		{
+			"key": "field_wa_about_value_1_title",
+			"label": "Value 1: title",
+			"name": "about_value_1_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_about_value_1_text",
+			"label": "Value 1: text",
+			"name": "about_value_1_text",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"rows": 2,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_about_value_2_icon",
+			"label": "Value 2: icon",
+			"name": "about_value_2_icon",
+			"aria-label": "",
+			"type": "select",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "20",
+				"class": "",
+				"id": ""
+			},
+			"choices": {
+				"sparkle": "Sparkle",
+				"chart": "Chart",
+				"clock": "Clock",
+				"rocket": "Rocket",
+				"code": "Code",
+				"palette": "Palette",
+				"globe": "Globe",
+				"check": "Check",
+				"search": "Search",
+				"link": "Link",
+				"mail": "Mail",
+				"phone": "Phone",
+				"map-pin": "Map pin"
+			},
+			"default_value": "chart",
+			"return_format": "value",
+			"multiple": 0,
+			"allow_null": 1,
+			"ui": 0,
+			"ajax": 0,
+			"placeholder": ""
+		},
+		{
+			"key": "field_wa_about_value_2_title",
+			"label": "Value 2: title",
+			"name": "about_value_2_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_about_value_2_text",
+			"label": "Value 2: text",
+			"name": "about_value_2_text",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"rows": 2,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_about_value_3_icon",
+			"label": "Value 3: icon",
+			"name": "about_value_3_icon",
+			"aria-label": "",
+			"type": "select",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "20",
+				"class": "",
+				"id": ""
+			},
+			"choices": {
+				"sparkle": "Sparkle",
+				"chart": "Chart",
+				"clock": "Clock",
+				"rocket": "Rocket",
+				"code": "Code",
+				"palette": "Palette",
+				"globe": "Globe",
+				"check": "Check",
+				"search": "Search",
+				"link": "Link",
+				"mail": "Mail",
+				"phone": "Phone",
+				"map-pin": "Map pin"
+			},
+			"default_value": "clock",
+			"return_format": "value",
+			"multiple": 0,
+			"allow_null": 1,
+			"ui": 0,
+			"ajax": 0,
+			"placeholder": ""
+		},
+		{
+			"key": "field_wa_about_value_3_title",
+			"label": "Value 3: title",
+			"name": "about_value_3_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_about_value_3_text",
+			"label": "Value 3: text",
+			"name": "about_value_3_text",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"rows": 2,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_about_value_4_icon",
+			"label": "Value 4: icon",
+			"name": "about_value_4_icon",
+			"aria-label": "",
+			"type": "select",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "20",
+				"class": "",
+				"id": ""
+			},
+			"choices": {
+				"sparkle": "Sparkle",
+				"chart": "Chart",
+				"clock": "Clock",
+				"rocket": "Rocket",
+				"code": "Code",
+				"palette": "Palette",
+				"globe": "Globe",
+				"check": "Check",
+				"search": "Search",
+				"link": "Link",
+				"mail": "Mail",
+				"phone": "Phone",
+				"map-pin": "Map pin"
+			},
+			"default_value": "rocket",
+			"return_format": "value",
+			"multiple": 0,
+			"allow_null": 1,
+			"ui": 0,
+			"ajax": 0,
+			"placeholder": ""
+		},
+		{
+			"key": "field_wa_about_value_4_title",
+			"label": "Value 4: title",
+			"name": "about_value_4_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_about_value_4_text",
+			"label": "Value 4: text",
+			"name": "about_value_4_text",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"rows": 2,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_tab_about_stats",
+			"label": "Numbers",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "left",
+			"endpoint": 0
+		},
+		{
+			"key": "field_wa_about_show_stats",
+			"label": "Show “Numbers”",
+			"name": "about_show_stats",
+			"aria-label": "",
+			"type": "true_false",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Show this section",
+			"default_value": 1,
+			"ui": 1,
+			"ui_on_text": "",
+			"ui_off_text": ""
+		},
+		{
+			"key": "field_wa_about_stats_msg",
+			"label": "Where to edit",
+			"name": "",
+			"aria-label": "",
+			"type": "message",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "The numbers are the same as on the home page: edit them in the home page’s “Why us / numbers” tab.",
+			"new_lines": "wpautop",
+			"esc_html": 0
+		},
+		{
+			"key": "field_wa_tab_about_team",
+			"label": "Team",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "left",
+			"endpoint": 0
+		},
+		{
+			"key": "field_wa_about_show_team",
+			"label": "Show “Team”",
+			"name": "about_show_team",
+			"aria-label": "",
+			"type": "true_false",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Show this section",
+			"default_value": 1,
+			"ui": 1,
+			"ui_on_text": "",
+			"ui_off_text": ""
+		},
+		{
+			"key": "field_wa_about_team_eyebrow",
+			"label": "Eyebrow",
+			"name": "about_team_eyebrow",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_about_team_title",
+			"label": "Heading",
+			"name": "about_team_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "60",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_about_team_highlight",
+			"label": "Heading highlight (gradient)",
+			"name": "about_team_highlight",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "",
+			"maxlength": "",
+			"prepend": "",
+			"append": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_about_team_text",
+			"label": "Intro text",
+			"name": "about_team_text",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"rows": 2,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": "",
+			"default_value": ""
+		},
+		{
+			"key": "field_wa_about_team_msg",
+			"label": "Team members",
+			"name": "",
+			"aria-label": "",
+			"type": "message",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "People come from the Team menu (name, portrait, bio, role and links), in the order set by each member’s “Order” attribute.",
+			"new_lines": "wpautop",
+			"esc_html": 0
+		},
+		{
+			"key": "field_wa_tab_about_testimonials",
+			"label": "Testimonials",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "left",
+			"endpoint": 0
+		},
+		{
+			"key": "field_wa_about_show_testimonials",
+			"label": "Show “Testimonials”",
+			"name": "about_show_testimonials",
+			"aria-label": "",
+			"type": "true_false",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Show this section",
+			"default_value": 1,
+			"ui": 1,
+			"ui_on_text": "",
+			"ui_off_text": ""
+		},
+		{
+			"key": "field_wa_about_testimonials_msg",
+			"label": "Where to edit",
+			"name": "",
+			"aria-label": "",
+			"type": "message",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Quotes come from the Testimonials menu; the heading is shared with the home page.",
+			"new_lines": "wpautop",
+			"esc_html": 0
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "page_template",
+				"operator": "==",
+				"value": "page-templates/template-about.php"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": [
+		"discussion",
+		"comments",
+		"format",
+		"categories",
+		"tags",
+		"send-trackbacks"
+	],
+	"active": true,
+	"description": "About page template: section toggles and texts.",
+	"show_in_rest": 0,
+	"modified": 1765065600
+}

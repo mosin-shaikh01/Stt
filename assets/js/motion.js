@@ -582,6 +582,21 @@
 		});
 	}
 
+	// Opening a <details> (FAQ) changes the page height: re-measure the
+	// triggers below it once its height transition has finished.
+	function initDetailsRefresh() {
+		var timer;
+		document.addEventListener('toggle', function (e) {
+			if (!e.target || 'DETAILS' !== e.target.nodeName) {
+				return;
+			}
+			window.clearTimeout(timer);
+			timer = window.setTimeout(function () {
+				ScrollTrigger.refresh();
+			}, 450);
+		}, true);
+	}
+
 	function initCounters() {
 		gsap.utils.toArray('[data-count]').forEach(function (el) {
 			var raw = el.getAttribute('data-count');
@@ -779,6 +794,7 @@
 			safe('splits', initSplits);
 			safe('parallax', initParallax);
 			safe('counters', initCounters);
+			safe('details', initDetailsRefresh);
 			ScrollTrigger.refresh();
 		}
 		signalReady();

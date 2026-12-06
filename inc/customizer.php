@@ -33,6 +33,8 @@ function webagency_customizer_defaults() {
 		'webagency_email'      => webagency_default_email(),
 		'webagency_phone'      => '',
 		'webagency_address'    => '',
+		'webagency_map'        => true,
+		'webagency_map_query'  => '',
 		'webagency_cta_label'  => __( 'Start a project', 'webagency' ),
 		'webagency_cta_page'   => 0,
 		'webagency_cta_url'    => '',
@@ -147,6 +149,40 @@ function webagency_customize_register( $wp_customize ) {
 			'label'   => __( 'Address', 'webagency' ),
 			'section' => 'webagency_contact',
 			'type'    => 'textarea',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'webagency_map',
+		array(
+			'default'           => $defaults['webagency_map'],
+			'sanitize_callback' => 'webagency_sanitize_checkbox',
+		)
+	);
+	$wp_customize->add_control(
+		'webagency_map',
+		array(
+			'label'       => __( 'Show a map on the Contact page', 'webagency' ),
+			'description' => __( 'Google Maps loads only when a visitor clicks “Show map”.', 'webagency' ),
+			'section'     => 'webagency_contact',
+			'type'        => 'checkbox',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'webagency_map_query',
+		array(
+			'default'           => $defaults['webagency_map_query'],
+			'sanitize_callback' => 'sanitize_text_field',
+		)
+	);
+	$wp_customize->add_control(
+		'webagency_map_query',
+		array(
+			'label'       => __( 'Map location', 'webagency' ),
+			'description' => __( 'Optional: a place name or address for the map. Empty uses the address above.', 'webagency' ),
+			'section'     => 'webagency_contact',
+			'type'        => 'text',
 		)
 	);
 

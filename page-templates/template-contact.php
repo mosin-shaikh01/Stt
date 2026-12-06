@@ -3,7 +3,9 @@
  * Template Name: Contact
  *
  * Intro (page content), contact details from the Customizer, socials and the
- * Contact Form 7 form chosen in Theme Options. The footer CTA band is hidden here.
+ * Contact Form 7 form chosen in Theme Options, then a click-to-load map and the
+ * FAQ. Headings and FAQ items are the "Contact page" ACF fields (defaults in
+ * inc/pages.php). The footer CTA band is hidden here.
  *
  * @package WebAgency
  */
@@ -14,6 +16,7 @@ add_filter( 'webagency_show_footer_cta', '__return_false' );
 
 $webagency_contact = webagency_contact_info();
 $webagency_form    = webagency_contact_form_html();
+$webagency_map     = webagency_contact_map();
 
 get_header();
 
@@ -26,8 +29,7 @@ while ( have_posts() ) :
 		<div class="container container--wide stack" style="--stack-gap: var(--space-6);">
 			<p class="eyebrow" data-reveal><?php the_title(); ?></p>
 			<h1 class="contact-hero__title" id="contact-title" data-split="words">
-				<?php esc_html_e( 'Let’s talk about', 'webagency' ); ?>
-				<span class="text-gradient"><?php esc_html_e( 'your project.', 'webagency' ); ?></span>
+				<?php webagency_page_title( 'contact_hero' ); ?>
 			</h1>
 			<?php if ( '' !== trim( get_the_content() ) ) : ?>
 				<div class="lede" data-reveal data-reveal-delay="0.2"><?php the_content(); ?></div>
@@ -69,7 +71,7 @@ while ( have_posts() ) :
 		</aside>
 
 		<section class="contact-form-card" aria-labelledby="contact-form-title" data-reveal>
-			<h2 class="contact-form-card__title" id="contact-form-title"><?php esc_html_e( 'Tell us about your project', 'webagency' ); ?></h2>
+			<h2 class="contact-form-card__title" id="contact-form-title"><?php echo esc_html( webagency_page_field( 'contact_form_title' ) ); ?></h2>
 			<?php if ( $webagency_form ) : ?>
 				<?php echo $webagency_form; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Contact Form 7 output. ?>
 			<?php elseif ( current_user_can( 'activate_plugins' ) ) : ?>
@@ -79,6 +81,15 @@ while ( have_posts() ) :
 			<?php endif; ?>
 		</section>
 	</div>
+
+	<?php
+	if ( $webagency_map && webagency_page_show( 'contact_show_map' ) ) {
+		get_template_part( 'template-parts/contact/map', null, array( 'map' => $webagency_map, 'address' => $webagency_contact['address'] ) );
+	}
+	if ( webagency_page_show( 'contact_show_faq' ) ) {
+		get_template_part( 'template-parts/contact/faq', null, array( 'email' => $webagency_contact['email'] ) );
+	}
+	?>
 </main>
 	<?php
 endwhile;

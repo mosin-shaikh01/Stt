@@ -6,12 +6,11 @@
 - Brand assets (outside the repo): `C:\xampp\htdocs\stt\design\` contains `STT-logo.jpg`, `Switch To Techs New logo.jpg` and `fav-logo.jpg`
 
 ## Current status
-- **Current phase:** 7, About/Team and Contact. **State:** not started
-- **Last session:** 2026-12-06. Phase 6 done: posts page, archives, search, single post with comments and share links, sidebar, pagination, 404, default page template and a real `index.php` fallback.
+- **Current phase:** 8, QA and release. **State:** not started
+- **Last session:** 2026-12-06. Phase 7 done: About template (story, values, numbers, team grid with hover reveals, testimonials) and Contact polish (field-driven headings, click-to-load map, FAQ accordion).
 
 ## Next steps (start here)
-- [ ] Phase 7: `page-templates/template-about.php` (story, values, team grid from `team_member`, maybe stats/testimonials reuse). Default pages now use `page.php` (hero + featured image + narrow prose), so the About page already renders; the template replaces that layout.
-- [ ] Phase 7: Contact polish (map embed, FAQ if wanted). Reuse `template-parts/page-hero.php`.
+- [ ] Phase 8: QA and release (see the Phase 8 line below). Before release, replace the demo phone/address in the Customizer (the map uses the address, or “Map location” if set) and remove `demo_mode: on` from the CF7 form once SMTP works on staging.
 
 ## Session rules (every phase)
 1. Read this file first, then run `git pull`.
@@ -52,7 +51,7 @@ mpp\htdocs\stt	ools\demo-content.php` (outside the repo) and menus assigned to P
 - [x] **Phase 4: Home page**: `front-page.php` + `template-parts/home/{hero,marquee,about,services,work,process,stats,testimonials,posts}.php`, `inc/home.php` (defaults/helpers), `acf-json/group_webagency_home.json`, `assets/css/sections.css`, motion.js `data-horizontal` pin + `data-scrub-line`
 - [x] **Phase 5: Services and Portfolio**: `archive-service.php`, `single-service.php`, `archive-portfolio.php`, `taxonomy-portfolio_category.php`, `single-portfolio.php`; `inc/portfolio.php` (queries, gallery split, next project, archive intros, menu highlight); `template-parts/page-hero.php`, `template-parts/cards/{work-card,service-card}.php` (home sections now use them); `assets/css/archive.css`; `assets/js/work-filter.js` (Flip); motion.js `data-clip`
 - [x] **Phase 6: Blog**: `home.php`, `archive.php`, `search.php` + `searchform.php`, `single.php`, `comments.php`, `sidebar.php`, `404.php`, `page.php`, `index.php` (real fallback); `inc/blog.php` (reading time, pagination, filter bar, related posts, share links, comment callback, themed submit button); `template-parts/blog/loop.php`, `template-parts/cards/post-card.php` (home posts section uses it too); `assets/css/blog.css`; copy-link in main.js
-- [ ] **Phase 7: About/Team and Contact**: About template (story, values, team grid). Contact is already done (template-contact.php + CF7, see decisions); Phase 7 only polishes it (map, FAQ if wanted).
+- [x] **Phase 7: About/Team and Contact**: `page-templates/template-about.php` + `template-parts/about/{story,values,team}.php` (stats and testimonials reuse the home parts); `template-parts/contact/{map,faq}.php` added to `template-contact.php`; `inc/pages.php` (defaults, `webagency_page_field()`, `webagency_page_show()`, `webagency_page_title()`, FAQ/map/team helpers); `acf-json/group_webagency_{about,contact}.json`; Customizer map settings; `assets/css/pages.css`; map loader in main.js, `<details>` ScrollTrigger refresh in motion.js
 - [ ] **Phase 8: QA and release**: debug log, Theme Check, Lighthouse, accessibility/keyboard, reduced motion, ACF-off test, screenshot, `.pot`, tag v1.0.0
 
 ## Design direction
@@ -104,6 +103,12 @@ mpp\htdocs\stt	ools\.pexels-key` (outside the repo, never commit it). Credits ar
 - 2026-12-06 (Phase 6): single posts: reading progress bar is pure CSS (`animation-timeline: scroll()`, hidden where unsupported or with reduced motion); share links are plain intent URLs (no third-party scripts) plus a copy-link button; the Blog Sidebar shows as a third column only when it has widgets; author box only when the user has a bio; related = same category, topped up with latest.
 - 2026-12-06 (Phase 6): search covers every public type; cards label non-posts with the type name (Service, Page, Project). Menu: Blog is no longer highlighted on search results and 404s.
 
+- 2026-12-06 (Phase 7): About and Contact texts are ACF fields on the page itself (location: page template), with defaults in `webagency_page_defaults()` (`inc/pages.php`) and placeholders showing them in the editor, the same pattern as the home page. Section toggles (`about_show_*`, `contact_show_*`) hide a section only once saved “off”. About section order: `webagency_about_sections()` (filterable). The About hero lede is the page excerpt when set.
+- 2026-12-06 (Phase 7): the About page reuses `template-parts/home/stats.php` and `testimonials.php`, so the numbers and the testimonials heading are edited once, on the home page.
+- 2026-12-06 (Phase 7): team cards: name and role always visible; on hover-capable devices the bio and links slide up over a grayscale portrait (colour + brand wash on hover/focus-within); on touch screens (`hover: none` / `pointer: coarse`) they sit under the name. Bio is always in the DOM. Links: LinkedIn, X, website, email (labelled “<name> on LinkedIn” etc.).
+- 2026-12-06 (Phase 7): the contact map is a click-to-load facade (no request to Google until “Show map”; privacy and Lighthouse friendly), darkened with a CSS invert filter. Settings: Customizer `webagency_map` (on by default) and `webagency_map_query` (empty = the address). Without JS only “Open in Google Maps” shows. No API key needed (`maps.google.com/maps?q=…&output=embed`).
+- 2026-12-06 (Phase 7): the FAQ is native `<details name="contact-faq">` (exclusive where supported), first item open, height transition via `::details-content` + `interpolate-size` where supported (instant elsewhere, and under reduced motion). Up to 6 items; a question of “-” removes a default one. motion.js refreshes ScrollTrigger after a `<details>` toggles.
+
 ## Known issues / TODO
 - Phase 1 visuals were checked by rendering the styleguide through a read-only WP bootstrap (theme switched via filters only, no DB writes) at 1440px and 390px. The user has since checked the styleguide in a real browser with the theme active: approved.
 - Phase 2 was verified in headless Edge (puppeteer-core, scratchpad only) at 1440px and 390px: no console errors, no horizontal overflow, preloader, entry/leave transition, menu open/Esc/focus return, reduced motion (no Lenis/cursor, nothing hidden) and JS off (nothing hidden). The Chrome extension was not connected, so please check by hand in a real browser, especially the cursor, magnetic buttons and smooth scroll.
@@ -115,7 +120,8 @@ mpp\htdocs\stt`. Creating it takes ~6 minutes (image sizes).
 - WP-CLI is at `C:	ools\wp-cli\wp-cli.phar`; run it as `C:
 mpp\php\php.exe C:/tools/wp-cli/wp-cli.phar …` from `C:
 mpp\htdocs\stt`.
-- About renders through `page.php` until Phase 7 adds its template.
+- Demo About page (ID 9) now uses the About template, with Pexels photo #18999479 (attachment 141) as its featured image (set by WP-CLI, not by the demo scripts).
+- Phase 7 was verified in headless Edge at 1440px and 390px (touch emulated too) on About and Contact: no console errors, no overflow, nothing left hidden; team hover and keyboard focus reveal, FAQ one-open-at-a-time, map click loads the iframe and focuses it; reduced motion and JS off (map load button hidden, link stays, FAQ first item open). PHP rendered with full error reporting: no theme notices. Please check the team hover and the FAQ height animation by hand in a real browser.
 - Phase 6 was verified in headless Edge at 1440px and 390px (blog, single with comments, category, search with/without results, 404, About): no console errors, no overflow, nothing left hidden. PHP rendered with WP_DEBUG on: no notices. Demo data added for testing: 2 comments on “Why your website feels slow” (one threaded reply by the admin) and tags Performance/Strategy, all with `_webagency_demo` meta.
 - Local performance: every request takes ~6–8s even before Phase 6 (a bare `wp eval` load is ~6s) and OPcache is off in XAMPP. Enable `opcache` in `C:
 mpp\php\php.ini` and check for a plugin making slow remote calls; this is environment, not theme.
