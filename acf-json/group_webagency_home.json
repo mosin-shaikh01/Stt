@@ -1,0 +1,1348 @@
+{
+	"key": "group_webagency_home",
+	"title": "Home page",
+	"fields": [
+		{
+			"key": "field_wa_home_intro_msg",
+			"label": "About this page",
+			"name": "",
+			"aria-label": "",
+			"type": "message",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Each tab is one home page section, top to bottom. Empty fields use the theme’s default text. Services, projects (marked “Featured”), testimonials and posts come from their own menus.",
+			"new_lines": "wpautop",
+			"esc_html": 0
+		},
+		{
+			"key": "field_wa_tab_home_hero",
+			"label": "Hero",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "left",
+			"endpoint": 0
+		},
+		{
+			"key": "field_wa_home_show_hero",
+			"label": "Show “Hero”",
+			"name": "home_show_hero",
+			"aria-label": "",
+			"type": "true_false",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Show this section",
+			"default_value": 1,
+			"ui": 1,
+			"ui_on_text": "",
+			"ui_off_text": ""
+		},
+		{
+			"key": "field_wa_home_hero_eyebrow",
+			"label": "Eyebrow",
+			"name": "home_hero_eyebrow",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_hero_title",
+			"label": "Headline",
+			"name": "home_hero_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "60",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_hero_highlight",
+			"label": "Headline highlight (gradient)",
+			"name": "home_hero_highlight",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_hero_text",
+			"label": "Intro text",
+			"name": "home_hero_text",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"rows": 3,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": ""
+		},
+		{
+			"key": "field_wa_home_hero_btn_msg",
+			"label": "Buttons",
+			"name": "",
+			"aria-label": "",
+			"type": "message",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "The main button is the site-wide call to action (Appearance → Customize → Theme Options → Call to action).",
+			"new_lines": "wpautop",
+			"esc_html": 0
+		},
+		{
+			"key": "field_wa_home_hero_secondary_label",
+			"label": "Second button label",
+			"name": "home_hero_secondary_label",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_hero_secondary_url",
+			"label": "Second button URL",
+			"name": "home_hero_secondary_url",
+			"aria-label": "",
+			"type": "url",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "60",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_hero_image",
+			"label": "Image",
+			"name": "home_hero_image",
+			"aria-label": "",
+			"type": "image",
+			"instructions": "Landscape, at least 1600px wide.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			},
+			"return_format": "id",
+			"library": "all",
+			"preview_size": "medium",
+			"min_width": "",
+			"min_height": "",
+			"min_size": "",
+			"max_width": "",
+			"max_height": "",
+			"max_size": "",
+			"mime_types": ""
+		},
+		{
+			"key": "field_wa_home_hero_badge_value",
+			"label": "Badge number",
+			"name": "home_hero_badge_value",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			},
+			"placeholder": "120+"
+		},
+		{
+			"key": "field_wa_home_hero_badge_label",
+			"label": "Badge label",
+			"name": "home_hero_badge_label",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_tab_home_marquee",
+			"label": "Marquee",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "left",
+			"endpoint": 0
+		},
+		{
+			"key": "field_wa_home_show_marquee",
+			"label": "Show “Marquee”",
+			"name": "home_show_marquee",
+			"aria-label": "",
+			"type": "true_false",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Show this section",
+			"default_value": 1,
+			"ui": 1,
+			"ui_on_text": "",
+			"ui_off_text": ""
+		},
+		{
+			"key": "field_wa_home_marquee_items",
+			"label": "Words",
+			"name": "home_marquee_items",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "One per line. They scroll past in a loop.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"rows": 8,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": ""
+		},
+		{
+			"key": "field_wa_tab_home_about",
+			"label": "Who we are",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "left",
+			"endpoint": 0
+		},
+		{
+			"key": "field_wa_home_show_about",
+			"label": "Show “Who we are”",
+			"name": "home_show_about",
+			"aria-label": "",
+			"type": "true_false",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Show this section",
+			"default_value": 1,
+			"ui": 1,
+			"ui_on_text": "",
+			"ui_off_text": ""
+		},
+		{
+			"key": "field_wa_home_about_eyebrow",
+			"label": "Eyebrow",
+			"name": "home_about_eyebrow",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_about_title",
+			"label": "Title",
+			"name": "home_about_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_about_highlight",
+			"label": "Title highlight (gradient)",
+			"name": "home_about_highlight",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_about_text",
+			"label": "Text",
+			"name": "home_about_text",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"rows": 5,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": ""
+		},
+		{
+			"key": "field_wa_home_about_points",
+			"label": "Check points",
+			"name": "home_about_points",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "One per line.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"rows": 4,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": ""
+		},
+		{
+			"key": "field_wa_home_about_image",
+			"label": "Main image",
+			"name": "home_about_image",
+			"aria-label": "",
+			"type": "image",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"return_format": "id",
+			"library": "all",
+			"preview_size": "medium",
+			"min_width": "",
+			"min_height": "",
+			"min_size": "",
+			"max_width": "",
+			"max_height": "",
+			"max_size": "",
+			"mime_types": ""
+		},
+		{
+			"key": "field_wa_home_about_image_2",
+			"label": "Small image",
+			"name": "home_about_image_2",
+			"aria-label": "",
+			"type": "image",
+			"instructions": "Overlaps the main image. Optional.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"return_format": "id",
+			"library": "all",
+			"preview_size": "medium",
+			"min_width": "",
+			"min_height": "",
+			"min_size": "",
+			"max_width": "",
+			"max_height": "",
+			"max_size": "",
+			"mime_types": ""
+		},
+		{
+			"key": "field_wa_home_about_badge_value",
+			"label": "Badge number",
+			"name": "home_about_badge_value",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "25",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_about_badge_label",
+			"label": "Badge label",
+			"name": "home_about_badge_label",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "75",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_about_button_label",
+			"label": "Button label",
+			"name": "home_about_button_label",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_about_button_url",
+			"label": "Button URL",
+			"name": "home_about_button_url",
+			"aria-label": "",
+			"type": "url",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "60",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_tab_home_services",
+			"label": "Services",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "left",
+			"endpoint": 0
+		},
+		{
+			"key": "field_wa_home_show_services",
+			"label": "Show “Services”",
+			"name": "home_show_services",
+			"aria-label": "",
+			"type": "true_false",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Show this section",
+			"default_value": 1,
+			"ui": 1,
+			"ui_on_text": "",
+			"ui_off_text": ""
+		},
+		{
+			"key": "field_wa_home_services_eyebrow",
+			"label": "Eyebrow",
+			"name": "home_services_eyebrow",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_services_title",
+			"label": "Title",
+			"name": "home_services_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_services_highlight",
+			"label": "Title highlight (gradient)",
+			"name": "home_services_highlight",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_services_text",
+			"label": "Intro text",
+			"name": "home_services_text",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"rows": 2,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": ""
+		},
+		{
+			"key": "field_wa_tab_home_work",
+			"label": "Selected work",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "left",
+			"endpoint": 0
+		},
+		{
+			"key": "field_wa_home_show_work",
+			"label": "Show “Selected work”",
+			"name": "home_show_work",
+			"aria-label": "",
+			"type": "true_false",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Show this section",
+			"default_value": 1,
+			"ui": 1,
+			"ui_on_text": "",
+			"ui_off_text": ""
+		},
+		{
+			"key": "field_wa_home_work_eyebrow",
+			"label": "Eyebrow",
+			"name": "home_work_eyebrow",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_work_title",
+			"label": "Title",
+			"name": "home_work_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_work_highlight",
+			"label": "Title highlight (gradient)",
+			"name": "home_work_highlight",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_work_text",
+			"label": "Intro text",
+			"name": "home_work_text",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"rows": 2,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": ""
+		},
+		{
+			"key": "field_wa_tab_home_process",
+			"label": "Process",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "left",
+			"endpoint": 0
+		},
+		{
+			"key": "field_wa_home_show_process",
+			"label": "Show “Process”",
+			"name": "home_show_process",
+			"aria-label": "",
+			"type": "true_false",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Show this section",
+			"default_value": 1,
+			"ui": 1,
+			"ui_on_text": "",
+			"ui_off_text": ""
+		},
+		{
+			"key": "field_wa_home_process_eyebrow",
+			"label": "Eyebrow",
+			"name": "home_process_eyebrow",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_process_title",
+			"label": "Title",
+			"name": "home_process_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_process_highlight",
+			"label": "Title highlight (gradient)",
+			"name": "home_process_highlight",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_process_step_1_title",
+			"label": "Step 1 title",
+			"name": "home_process_step_1_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "35",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_process_step_1_text",
+			"label": "Step 1 text",
+			"name": "home_process_step_1_text",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "65",
+				"class": "",
+				"id": ""
+			},
+			"rows": 2,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": ""
+		},
+		{
+			"key": "field_wa_home_process_step_2_title",
+			"label": "Step 2 title",
+			"name": "home_process_step_2_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "35",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_process_step_2_text",
+			"label": "Step 2 text",
+			"name": "home_process_step_2_text",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "65",
+				"class": "",
+				"id": ""
+			},
+			"rows": 2,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": ""
+		},
+		{
+			"key": "field_wa_home_process_step_3_title",
+			"label": "Step 3 title",
+			"name": "home_process_step_3_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "35",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_process_step_3_text",
+			"label": "Step 3 text",
+			"name": "home_process_step_3_text",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "65",
+				"class": "",
+				"id": ""
+			},
+			"rows": 2,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": ""
+		},
+		{
+			"key": "field_wa_home_process_step_4_title",
+			"label": "Step 4 title",
+			"name": "home_process_step_4_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "35",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_process_step_4_text",
+			"label": "Step 4 text",
+			"name": "home_process_step_4_text",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "65",
+				"class": "",
+				"id": ""
+			},
+			"rows": 2,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": ""
+		},
+		{
+			"key": "field_wa_tab_home_stats",
+			"label": "Why us / numbers",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "left",
+			"endpoint": 0
+		},
+		{
+			"key": "field_wa_home_show_stats",
+			"label": "Show “Why us / numbers”",
+			"name": "home_show_stats",
+			"aria-label": "",
+			"type": "true_false",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Show this section",
+			"default_value": 1,
+			"ui": 1,
+			"ui_on_text": "",
+			"ui_off_text": ""
+		},
+		{
+			"key": "field_wa_home_stats_eyebrow",
+			"label": "Eyebrow",
+			"name": "home_stats_eyebrow",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_stats_title",
+			"label": "Title",
+			"name": "home_stats_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_stats_highlight",
+			"label": "Title highlight (gradient)",
+			"name": "home_stats_highlight",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_stats_text",
+			"label": "Intro text",
+			"name": "home_stats_text",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"rows": 2,
+			"new_lines": "",
+			"maxlength": "",
+			"placeholder": ""
+		},
+		{
+			"key": "field_wa_home_stat_1_value",
+			"label": "Number 1",
+			"name": "home_stat_1_value",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "Counts up from 0; text around the number (+, %, h) is kept.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_stat_1_label",
+			"label": "Label 1",
+			"name": "home_stat_1_label",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "70",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_stat_2_value",
+			"label": "Number 2",
+			"name": "home_stat_2_value",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_stat_2_label",
+			"label": "Label 2",
+			"name": "home_stat_2_label",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "70",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_stat_3_value",
+			"label": "Number 3",
+			"name": "home_stat_3_value",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_stat_3_label",
+			"label": "Label 3",
+			"name": "home_stat_3_label",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "70",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_stat_4_value",
+			"label": "Number 4",
+			"name": "home_stat_4_value",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_stat_4_label",
+			"label": "Label 4",
+			"name": "home_stat_4_label",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "70",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_tab_home_testimonials",
+			"label": "Testimonials",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "left",
+			"endpoint": 0
+		},
+		{
+			"key": "field_wa_home_show_testimonials",
+			"label": "Show “Testimonials”",
+			"name": "home_show_testimonials",
+			"aria-label": "",
+			"type": "true_false",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Show this section",
+			"default_value": 1,
+			"ui": 1,
+			"ui_on_text": "",
+			"ui_off_text": ""
+		},
+		{
+			"key": "field_wa_home_testimonials_eyebrow",
+			"label": "Eyebrow",
+			"name": "home_testimonials_eyebrow",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_testimonials_title",
+			"label": "Title",
+			"name": "home_testimonials_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_testimonials_highlight",
+			"label": "Title highlight (gradient)",
+			"name": "home_testimonials_highlight",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_tab_home_posts",
+			"label": "Latest posts",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "left",
+			"endpoint": 0
+		},
+		{
+			"key": "field_wa_home_show_posts",
+			"label": "Show “Latest posts”",
+			"name": "home_show_posts",
+			"aria-label": "",
+			"type": "true_false",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Show this section",
+			"default_value": 1,
+			"ui": 1,
+			"ui_on_text": "",
+			"ui_off_text": ""
+		},
+		{
+			"key": "field_wa_home_posts_eyebrow",
+			"label": "Eyebrow",
+			"name": "home_posts_eyebrow",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_posts_title",
+			"label": "Title",
+			"name": "home_posts_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "40",
+				"class": "",
+				"id": ""
+			}
+		},
+		{
+			"key": "field_wa_home_posts_highlight",
+			"label": "Title highlight (gradient)",
+			"name": "home_posts_highlight",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "30",
+				"class": "",
+				"id": ""
+			}
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "page_type",
+				"operator": "==",
+				"value": "front_page"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": [
+		"the_content",
+		"excerpt",
+		"discussion",
+		"comments",
+		"format",
+		"categories",
+		"tags",
+		"send-trackbacks"
+	],
+	"active": true,
+	"description": "Home page sections: toggles, text and images.",
+	"show_in_rest": 0,
+	"modified": 1765065600
+}

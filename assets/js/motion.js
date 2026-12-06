@@ -20,6 +20,8 @@
  *                                                       page transition
  *   .card                                               spotlight follows the pointer (--mx/--my)
  *   .marquee--animate                                   speeds up with scroll velocity
+ *   data-horizontal + data-horizontal-track             pinned sideways scroll (>= 60em)
+ *   data-scrub-line                                     line draws in with the scroll
  *
  * Public API: window.webagency.lenis, .ready (Promise, resolves when the preloader
  * or entry transition is done) and the 'webagency:ready' event on document.
@@ -577,6 +579,94 @@
 		});
 	}
 
+	/*
+	 * [data-horizontal]: pin the section and scroll its [data-horizontal-track]
+	 * sideways (desktop only). Below 60em it stays a native swipe row. Adds
+	 * .is-pinned to the section while active. Keyboard focus moving into an
+	 * off-screen card scrolls the page to it.
+	 */
+	function initHorizontal() {
+		var sections = gsap.utils.toArray('[data-horizontal]');
+		if (!sections.length || !ScrollTrigger) {
+			return;
+		}
+		var mm = gsap.matchMedia();
+		mm.add('(min-width: 60em)', function () {
+			var cleanups = [];
+			sections.forEach(function (section) {
+				var track = section.querySelector('[data-horizontal-track]');
+				if (!track) {
+					return;
+				}
+				var viewport = track.parentElement;
+				section.classList.add('is-pinned');
+
+				var distance = function () {
+					return Math.max(0, track.scrollWidth - viewport.clientWidth);
+				};
+				var tween = gsap.to(track, {
+					x: function () {
+						return -distance();
+					},
+					ease: 'none',
+					scrollTrigger: {
+						trigger: section,
+						start: 'top top',
+						end: function () {
+							return '+=' + distance();
+						},
+						pin: true,
+						scrub: 0.8,
+						anticipatePin: 1,
+						invalidateOnRefresh: true
+					}
+				});
+
+				var onFocus = function (e) {
+					var item = e.target.closest('li');
+					var st = tween.scrollTrigger;
+					if (!item || !st || !distance()) {
+						return;
+					}
+					var progress = Math.min(1, Math.max(0, (item.offsetLeft - viewport.clientWidth * 0.1) / distance()));
+					var y = st.start + (st.end - st.start) * progress;
+					if (lenis) {
+						lenis.scrollTo(y, { immediate: true });
+					} else {
+						window.scrollTo(0, y);
+					}
+				};
+				track.addEventListener('focusin', onFocus);
+
+				cleanups.push(function () {
+					section.classList.remove('is-pinned');
+					track.removeEventListener('focusin', onFocus);
+				});
+			});
+			return function () {
+				cleanups.forEach(function (fn) {
+					fn();
+				});
+			};
+		});
+	}
+
+	/* [data-scrub-line]: a line that draws itself (scaleX) as its section scrolls by. */
+	function initScrubLines() {
+		gsap.utils.toArray('[data-scrub-line]').forEach(function (el) {
+			gsap.fromTo(el, { scaleX: 0 }, {
+				scaleX: 1,
+				ease: 'none',
+				scrollTrigger: {
+					trigger: el.closest('section') || el,
+					start: 'top 65%',
+					end: 'bottom 75%',
+					scrub: true
+				}
+			});
+		});
+	}
+
 	/* =========================================================
 	   Boot
 	   ========================================================= */
@@ -595,7 +685,10 @@
 		if (!ScrollTrigger) {
 			showEverything();
 		} else {
+			// Pins first, so triggers further down account for the pin spacing.
+			safe('horizontal', initHorizontal);
 			safe('reveals', initReveals);
+			safe('scrub-lines', initScrubLines);
 			safe('splits', initSplits);
 			safe('parallax', initParallax);
 			safe('counters', initCounters);

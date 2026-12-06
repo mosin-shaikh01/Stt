@@ -27,6 +27,8 @@ $webagency_includes = array(
 	'acf',
 	'acf-helpers',
 	'admin-notices',
+	'home',
+	'contact-form-7',
 );
 
 foreach ( $webagency_includes as $webagency_file ) {

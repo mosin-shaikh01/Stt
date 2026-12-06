@@ -20,6 +20,10 @@
 | `testimonial` | none | role, company, rating, related project |
 | `team_member` | none | role, LinkedIn, X, website, email |
 
+**Home page:** set a page as the static front page; its edit screen shows the "Home page" fields (one tab per section, each with a Show toggle). Empty fields fall back to the theme's default copy.
+
+**Contact page:** install Contact Form 7, assign the "Contact" page template, and pick the form in Customize → Theme Options → Contact details. The theme styles CF7 itself; build forms with `.field`, `.field__label` and `class:input` / `class:select` / `class:textarea`, and wrap two fields in `<div class="cf7-row">` for a two-column row.
+
 Templates read fields with `webagency_field()`, `webagency_field_lines()`, `webagency_field_rows()`, `webagency_rich_field()` and `webagency_field_post_ids()` (`inc/acf-helpers.php`), which fall back to post meta when ACF is off.
 
 ## Development

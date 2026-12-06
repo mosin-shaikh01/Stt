@@ -19,6 +19,8 @@ function webagency_get_icon( $name, $class = '' ) {
 		'arrow-up-right' => '<path d="M7 17 17 7M8 7h9v9"/>',
 		'arrow-right'    => '<path d="M5 12h14M13 6l6 6-6 6"/>',
 		'arrow-up'       => '<path d="M12 19V5M6 11l6-6 6 6"/>',
+		'arrow-down'     => '<path d="M12 5v14M6 13l6 6 6-6"/>',
+		'sparkle'        => '<path d="M12 3c.6 5.4 3.6 8.4 9 9-5.4.6-8.4 3.6-9 9-.6-5.4-3.6-8.4-9-9 5.4-.6 8.4-3.6 9-9Z"/>',
 		'plus'           => '<path d="M12 5v14M5 12h14"/>',
 		'close'          => '<path d="M6 6l12 12M18 6 6 18"/>',
 		'menu'           => '<path d="M4 8h16M4 16h16"/>',
