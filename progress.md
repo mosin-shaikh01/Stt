@@ -106,7 +106,7 @@ mpp\htdocs\stt`. Creating it takes ~6 minutes (image sizes).
 mpp\php\php.exe C:/tools/wp-cli/wp-cli.phar …` from `C:
 mpp\htdocs\stt`.
 - Until Phases 5–7 add templates, /services/, /work/, About and Blog still render through the placeholder `index.php`.
-- Second demo step: `tools/demo-images-home.php` (Pexels photos, home fields, CF7 “Project enquiry” form, Contact page template). The form has `demo_mode: on` in its Additional Settings, so it reports success without sending mail; remove that line once SMTP works. The default “Hello world!” post was moved to the trash.
+- Second demo step: `tools/demo-images-home.php` (Pexels photos, home fields, CF7 “Project enquiry” form, Contact page template). The form has `demo_mode: on` in its Additional Settings, so it reports success without sending mail; remove that line once SMTP works. The user will test the form on staging after development is complete, so leave it as is until then. The default “Hello world!” post was moved to the trash.
 - XAMPP has no mail server. Real CF7 sending needs WP Mail SMTP (or Mailpit locally).
 
 ## How to resume
