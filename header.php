@@ -27,9 +27,9 @@ $webagency_contact = webagency_contact_info();
 <div class="preloader" aria-hidden="true">
 	<div class="preloader__inner">
 		<img class="preloader__mark" src="<?php echo esc_url( webagency_logo_url( 'mark' ) ); ?>" alt="" width="96" height="96">
+		<span class="preloader__count">0</span>
 		<div class="preloader__bar"><span class="preloader__progress"></span></div>
 	</div>
-	<span class="preloader__count">0</span>
 </div>
 
 <div id="page" class="site">

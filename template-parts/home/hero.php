@@ -41,7 +41,7 @@ $webagency_badge     = (string) webagency_home( 'home_hero_badge_value' );
 				if ( $webagency_image ) {
 					echo wp_get_attachment_image(
 						$webagency_image,
-						'webagency-wide',
+						'large',
 						false,
 						array(
 							'class'         => 'home-hero__img',

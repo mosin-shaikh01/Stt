@@ -173,7 +173,37 @@
 	   ========================================================= */
 	var panel = document.querySelector('.page-transition__panel');
 	var panelMark = panel ? panel.querySelector('.page-transition__mark') : null;
+	var panelCount = panel ? panel.querySelector('.page-transition__count') : null;
 	var inFrame = window.self !== window.top; // Customizer preview and embeds.
+
+	/*
+	 * Loader counter under the icon. Leaving counts 0 -> 60 while the panel
+	 * covers the page; the next page picks up from there (sessionStorage) and
+	 * counts to 100 as it finishes loading, then the panel opens.
+	 */
+	var transitionCount = { p: 0 };
+	var LEAVE_COUNT = 60;
+
+	function renderCount() {
+		if (panelCount) {
+			panelCount.textContent = Math.round(transitionCount.p);
+		}
+	}
+
+	function whenLoaded(maxWait) {
+		return Promise.race([
+			new Promise(function (resolve) {
+				if ('complete' === document.readyState) {
+					resolve();
+				} else {
+					window.addEventListener('load', resolve, { once: true });
+				}
+			}),
+			new Promise(function (resolve) {
+				window.setTimeout(resolve, maxWait);
+			})
+		]);
+	}
 
 	function runEnter(done) {
 		if (!panel) {
@@ -181,17 +211,38 @@
 			done();
 			return;
 		}
-		gsap.timeline({
-			delay: 0.05,
-			onComplete: function () {
-				root.classList.remove('is-entering');
-				gsap.set([panel, panelMark], { clearProps: 'all' });
-			}
-		})
-			.to(panelMark, { autoAlpha: 0, scale: 0.9, duration: 0.3, ease: 'power2.in' })
-			.set(panel, { transformOrigin: 'center top' })
-			.to(panel, { scaleY: 0, duration: 0.9, ease: 'expo.inOut' })
-			.add(done, '-=0.5');
+
+		var start = LEAVE_COUNT;
+		try {
+			start = parseInt(window.sessionStorage.getItem('wa-count'), 10) || LEAVE_COUNT;
+			window.sessionStorage.removeItem('wa-count');
+		} catch (e) {
+			// Storage blocked: start from the default.
+		}
+		transitionCount.p = start;
+		renderCount();
+		if (panelCount) {
+			panelCount.classList.add('is-live');
+		}
+		var creep = gsap.to(transitionCount, { p: 94, duration: 1.4, ease: 'power1.out', onUpdate: renderCount });
+
+		whenLoaded(1600).then(function () {
+			creep.kill();
+			gsap.timeline({
+				onComplete: function () {
+					root.classList.remove('is-entering');
+					gsap.set([panel, panelMark], { clearProps: 'all' });
+					if (panelCount) {
+						panelCount.classList.remove('is-live');
+					}
+				}
+			})
+				.to(transitionCount, { p: 100, duration: 0.35, ease: 'power2.out', onUpdate: renderCount })
+				.to(panelMark, { autoAlpha: 0, scale: 0.9, duration: 0.3, ease: 'power2.in' }, '+=0.05')
+				.set(panel, { transformOrigin: 'center top' })
+				.to(panel, { scaleY: 0, duration: 0.9, ease: 'expo.inOut' })
+				.add(done, '-=0.5');
+		});
 	}
 
 	function leaveTo(href) {
@@ -207,13 +258,21 @@
 		if (lenis) {
 			lenis.stop();
 		}
+		transitionCount.p = 0;
+		renderCount();
 		gsap.timeline({
 			onComplete: function () {
+				try {
+					window.sessionStorage.setItem('wa-count', String(Math.round(transitionCount.p)));
+				} catch (e) {
+					// Ignore.
+				}
 				window.location.href = href;
 			}
 		})
 			.fromTo(panel, { scaleY: 0, transformOrigin: 'center bottom' }, { scaleY: 1, duration: 0.7, ease: 'expo.inOut' })
-			.fromTo(panelMark, { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.35 }, '-=0.2');
+			.fromTo(panelMark, { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.35 }, '-=0.2')
+			.to(transitionCount, { p: LEAVE_COUNT, duration: 0.85, ease: 'power1.inOut', onUpdate: renderCount }, 0);
 	}
 
 	function shouldTransition(e, link) {

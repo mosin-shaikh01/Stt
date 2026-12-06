@@ -130,7 +130,10 @@ $webagency_tagline = get_bloginfo( 'description', 'display' );
 
 <div class="page-transition" aria-hidden="true">
 	<div class="page-transition__panel">
-		<img class="page-transition__mark" src="<?php echo esc_url( webagency_logo_url( 'mark' ) ); ?>" alt="" width="64" height="64">
+		<div class="page-transition__mark">
+			<img src="<?php echo esc_url( webagency_logo_url( 'mark' ) ); ?>" alt="" width="64" height="64">
+			<span class="page-transition__count">0</span>
+		</div>
 	</div>
 </div>
 

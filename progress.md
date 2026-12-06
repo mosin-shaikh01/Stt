@@ -98,6 +98,8 @@ mpp\htdocs\stt	ools\.pexels-key` (outside the repo, never commit it). Credits ar
 - 2026-12-06 (Phase 5): related projects on a service come from a LIKE query on `project_services` (`"<id>"`); the case-study testimonial is the first testimonial whose `testimonial_project` is the project; next project = next older, wrapping to the newest.
 - 2026-12-06 (Phase 5): result values feed `data-count` with non-digits stripped (`+65%` counts 0→65 keeping prefix/suffix). Project accent colour (`project_accent`) tints the case-study hero glow via `--case-accent`.
 - 2026-12-06 (Phase 5): WordPress marks Blog as `current_page_parent` on CPT views; `webagency_cpt_menu_highlight()` removes that and marks the Services/Work item instead.
+- 2026-12-06 (user request, after Phase 5): both loaders show a percentage counter under the logo mark. Page transitions count 0→60 while the panel covers the page, store it (`wa-count` in sessionStorage), and the next page counts on to 100 once it has loaded (max 1.6s wait) before the panel opens. The preloader counter moved from the bottom-right corner to under the icon.
+- 2026-12-06 (user request): home hero and “Who we are” images now use the uncropped `large` size (srcset serves bigger ones); `webagency-wide` / `webagency-card` are hard 16:9 / 4:3 crops that mangled the portrait frames. New hand-picked Pexels photos: hero #12899191, about #7793096 and #34212988, pinned by ID in `tools/demo-images-home.php`.
 
 ## Known issues / TODO
 - Phase 1 visuals were checked by rendering the styleguide through a read-only WP bootstrap (theme switched via filters only, no DB writes) at 1440px and 390px. The user has since checked the styleguide in a real browser with the theme active: approved.

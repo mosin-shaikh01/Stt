@@ -19,14 +19,14 @@ $webagency_button = (string) webagency_home( 'home_about_button_label' );
 			<figure class="home-about__img home-about__img--main" data-reveal>
 				<?php
 				echo $webagency_main
-					? wp_get_attachment_image( $webagency_main, 'webagency-card', false, array( 'sizes' => '(min-width: 60em) 40vw, 100vw' ) )
+					? wp_get_attachment_image( $webagency_main, 'large', false, array( 'sizes' => '(min-width: 60em) 40vw, 100vw' ) )
 					: '<span class="home-about__placeholder" aria-hidden="true"></span>';
 				?>
 			</figure>
 			<?php if ( $webagency_small ) : ?>
 				<div class="home-about__small-wrap" data-speed="-0.2">
 					<figure class="home-about__img home-about__img--small" data-reveal data-reveal-delay="0.2">
-						<?php echo wp_get_attachment_image( $webagency_small, 'webagency-card', false, array( 'sizes' => '(min-width: 60em) 20vw, 50vw' ) ); ?>
+						<?php echo wp_get_attachment_image( $webagency_small, 'large', false, array( 'sizes' => '(min-width: 60em) 20vw, 50vw' ) ); ?>
 					</figure>
 				</div>
 			<?php endif; ?>

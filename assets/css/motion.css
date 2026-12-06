@@ -80,23 +80,26 @@
 	transform-origin: left center;
 }
 
-.preloader__count {
-	position: absolute;
-	right: var(--gutter);
-	bottom: var(--gutter);
+/* Loader counters: a percentage under the icon (preloader and page transition). */
+.preloader__count,
+.page-transition__count {
+	min-width: 4ch;
+	margin-top: calc(var(--space-8) * -0.5);
 	font-family: var(--font-display);
-	font-size: var(--fs-4xl);
-	font-weight: var(--fw-display-heavy);
-	line-height: 0.8;
-	letter-spacing: var(--ls-display);
+	font-size: var(--fs-lg);
+	font-weight: var(--fw-display);
+	line-height: 1;
+	letter-spacing: 0.02em;
 	font-variant-numeric: tabular-nums;
+	text-align: center;
 	color: var(--c-text);
 }
 
-.preloader__count::after {
+.preloader__count::after,
+.page-transition__count::after {
 	content: "%";
-	margin-left: 0.05em;
-	font-size: 0.4em;
+	margin-left: 0.1em;
+	font-size: 0.6em;
 	color: var(--c-text-subtle);
 	vertical-align: top;
 }
@@ -141,9 +144,24 @@
 }
 
 .page-transition__mark {
+	display: grid;
+	justify-items: center;
+	gap: var(--space-5);
+	opacity: 0;
+}
+
+.page-transition__mark img {
 	width: 4rem;
 	height: auto;
-	opacity: 0;
+}
+
+.page-transition__count {
+	margin-top: 0;
+}
+
+/* Hidden on arrival until motion.js has set the starting value. */
+.is-entering .page-transition__count:not(.is-live) {
+	visibility: hidden;
 }
 
 .is-entering .page-transition__mark {
