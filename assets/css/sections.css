@@ -839,17 +839,18 @@
 /* =========================================================
    Latest posts
    ========================================================= */
-.home-posts__grid {
+.home-posts__grid,
+.post-grid {
 	display: grid;
 	gap: var(--space-5);
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
 }
 
-.home-posts__card .card__media {
+.post-card .card__media {
 	aspect-ratio: 16 / 10;
 }
 
-.home-posts__meta {
+.post-card__meta {
 	display: flex;
 	gap: var(--space-2);
 	color: var(--c-text-subtle);

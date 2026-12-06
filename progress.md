@@ -6,8 +6,8 @@
 - Brand assets (outside the repo): `C:\xampp\htdocs\stt\design\` contains `STT-logo.jpg`, `Switch To Techs New logo.jpg` and `fav-logo.jpg`
 
 ## Current status
-- **Current phase:** 6, Blog. **State:** not started
-- **Last session:** 2026-12-06. Phase 5 done: services archive/single, portfolio archive + category pages with the GSAP Flip filter, case-study single.
+- **Current phase:** 7, About/Team and Contact. **State:** not started
+- **Last session:** 2026-12-06. Phase 6 done: posts page, archives, search, single post with comments and share links, sidebar, pagination, 404, default page template and a real `index.php` fallback.
 
 ## Next steps (start here)
 - [ ] Phase 6: `home.php` (posts page), `archive.php`, `search.php`, `single.php` (+ comments template, `comments.php`), `sidebar.php` (`sidebar-1`), pagination, `404.php`. Reuse `template-parts/page-hero.php` for the listing heroes and `.card` + `.home-posts` card styles from the home page.
@@ -51,7 +51,7 @@
 mpp\htdocs\stt	ools\demo-content.php` (outside the repo) and menus assigned to Primary / Footer / Social
 - [x] **Phase 4: Home page**: `front-page.php` + `template-parts/home/{hero,marquee,about,services,work,process,stats,testimonials,posts}.php`, `inc/home.php` (defaults/helpers), `acf-json/group_webagency_home.json`, `assets/css/sections.css`, motion.js `data-horizontal` pin + `data-scrub-line`
 - [x] **Phase 5: Services and Portfolio**: `archive-service.php`, `single-service.php`, `archive-portfolio.php`, `taxonomy-portfolio_category.php`, `single-portfolio.php`; `inc/portfolio.php` (queries, gallery split, next project, archive intros, menu highlight); `template-parts/page-hero.php`, `template-parts/cards/{work-card,service-card}.php` (home sections now use them); `assets/css/archive.css`; `assets/js/work-filter.js` (Flip); motion.js `data-clip`
-- [ ] **Phase 6: Blog**: index/archive/search/single, comments, sidebar, pagination, 404
+- [x] **Phase 6: Blog**: `home.php`, `archive.php`, `search.php` + `searchform.php`, `single.php`, `comments.php`, `sidebar.php`, `404.php`, `page.php`, `index.php` (real fallback); `inc/blog.php` (reading time, pagination, filter bar, related posts, share links, comment callback, themed submit button); `template-parts/blog/loop.php`, `template-parts/cards/post-card.php` (home posts section uses it too); `assets/css/blog.css`; copy-link in main.js
 - [ ] **Phase 7: About/Team and Contact**: About template (story, values, team grid). Contact is already done (template-contact.php + CF7, see decisions); Phase 7 only polishes it (map, FAQ if wanted).
 - [ ] **Phase 8: QA and release**: debug log, Theme Check, Lighthouse, accessibility/keyboard, reduced motion, ACF-off test, screenshot, `.pot`, tag v1.0.0
 
@@ -100,6 +100,9 @@ mpp\htdocs\stt	ools\.pexels-key` (outside the repo, never commit it). Credits ar
 - 2026-12-06 (Phase 5): WordPress marks Blog as `current_page_parent` on CPT views; `webagency_cpt_menu_highlight()` removes that and marks the Services/Work item instead.
 - 2026-12-06 (user request, after Phase 5): both loaders show a percentage counter under the logo mark. Page transitions count 0→60 while the panel covers the page, store it (`wa-count` in sessionStorage), and the next page counts on to 100 once it has loaded (max 1.6s wait) before the panel opens. The preloader counter moved from the bottom-right corner to under the icon.
 - 2026-12-06 (user request): home hero and “Who we are” images now use the uncropped `large` size (srcset serves bigger ones); `webagency-wide` / `webagency-card` are hard 16:9 / 4:3 crops that mangled the portrait frames. New hand-picked Pexels photos: hero #12899191, about #7793096 and #34212988, pinned by ID in `tools/demo-images-home.php`.
+- 2026-12-06 (Phase 6): blog listings share `template-parts/blog/loop.php` (main query, optional featured first card on page 1, pagination via `webagency_pagination()`). The posts page hero text is the posts page excerpt when set (filter `webagency_blog_intro`). Category pills are plain links (no Flip). Archive titles drop the “Category:” prefix; the eyebrow says the type.
+- 2026-12-06 (Phase 6): single posts: reading progress bar is pure CSS (`animation-timeline: scroll()`, hidden where unsupported or with reduced motion); share links are plain intent URLs (no third-party scripts) plus a copy-link button; the Blog Sidebar shows as a third column only when it has widgets; author box only when the user has a bio; related = same category, topped up with latest.
+- 2026-12-06 (Phase 6): search covers every public type; cards label non-posts with the type name (Service, Page, Project). Menu: Blog is no longer highlighted on search results and 404s.
 
 ## Known issues / TODO
 - Phase 1 visuals were checked by rendering the styleguide through a read-only WP bootstrap (theme switched via filters only, no DB writes) at 1440px and 390px. The user has since checked the styleguide in a real browser with the theme active: approved.
@@ -112,7 +115,10 @@ mpp\htdocs\stt`. Creating it takes ~6 minutes (image sizes).
 - WP-CLI is at `C:	ools\wp-cli\wp-cli.phar`; run it as `C:
 mpp\php\php.exe C:/tools/wp-cli/wp-cli.phar …` from `C:
 mpp\htdocs\stt`.
-- Until Phases 6–7 add templates, About and Blog still render through the placeholder `index.php`.
+- About renders through `page.php` until Phase 7 adds its template.
+- Phase 6 was verified in headless Edge at 1440px and 390px (blog, single with comments, category, search with/without results, 404, About): no console errors, no overflow, nothing left hidden. PHP rendered with WP_DEBUG on: no notices. Demo data added for testing: 2 comments on “Why your website feels slow” (one threaded reply by the admin) and tags Performance/Strategy, all with `_webagency_demo` meta.
+- Local performance: every request takes ~6–8s even before Phase 6 (a bare `wp eval` load is ~6s) and OPcache is off in XAMPP. Enable `opcache` in `C:
+mpp\php\php.ini` and check for a plugin making slow remote calls; this is environment, not theme.
 - Phase 5 was verified in headless Edge (puppeteer-core) at 1440px and 390px on /services/, a service, /work/, a category and a case study: no console errors, no horizontal overflow, nothing left hidden after scrolling; filter click → URL/title/count update, Back restores. PHP rendered with WP_DEBUG on (scratch script, wp-config untouched): no notices. The Chrome extension was not connected, so please check the Flip animation and clip reveals by hand.
 - Full-page screenshots show a lighter band about two viewports tall at the top: that is the fixed grain overlay (`inset: -50%`) in the capture, not a layout bug.
 - Second demo step: `tools/demo-images-home.php` (Pexels photos, home fields, CF7 “Project enquiry” form, Contact page template). The form has `demo_mode: on` in its Additional Settings, so it reports success without sending mail; remove that line once SMTP works. The user will test the form on staging after development is complete, so leave it as is until then. The default “Hello world!” post was moved to the trash.

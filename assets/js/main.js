@@ -243,4 +243,47 @@
 
 		update();
 	}
+
+	/* =========================================================
+	   [data-copy-link]: copy a URL, then announce it in the
+	   sibling .post-share__status live region.
+	   ========================================================= */
+	document.addEventListener('click', function (e) {
+		var btn = e.target.closest ? e.target.closest('[data-copy-link]') : null;
+		if (!btn) {
+			return;
+		}
+		var url = btn.getAttribute('data-copy-link');
+		var status = btn.closest('.post-share') ? btn.closest('.post-share').querySelector('.post-share__status') : null;
+		var done = function () {
+			btn.classList.add('is-copied');
+			if (status) {
+				status.textContent = btn.getAttribute('data-copied-label') || 'Copied';
+			}
+			window.setTimeout(function () {
+				btn.classList.remove('is-copied');
+				if (status) {
+					status.textContent = '';
+				}
+			}, 2200);
+		};
+		if (navigator.clipboard && window.isSecureContext) {
+			navigator.clipboard.writeText(url).then(done, function () {});
+		} else {
+			var field = document.createElement('textarea');
+			field.value = url;
+			field.setAttribute('readonly', '');
+			field.style.position = 'fixed';
+			field.style.opacity = '0';
+			document.body.appendChild(field);
+			field.select();
+			try {
+				document.execCommand('copy');
+				done();
+			} catch (err) {
+				// Copy not allowed: nothing else to do.
+			}
+			document.body.removeChild(field);
+		}
+	});
 }());

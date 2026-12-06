@@ -36,32 +36,10 @@ $webagency_blog = get_option( 'page_for_posts' ) ? get_permalink( (int) get_opti
 			<?php
 			while ( $webagency_posts->have_posts() ) :
 				$webagency_posts->the_post();
-				$webagency_cats = get_the_category();
-				?>
-				<article class="card home-posts__card">
-					<div class="card__media">
-						<?php
-						if ( has_post_thumbnail() ) {
-							the_post_thumbnail( 'webagency-card', array( 'sizes' => '(min-width: 60em) 30vw, 100vw', 'alt' => '' ) );
-						}
-						?>
-					</div>
-					<p class="home-posts__meta">
-						<time datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time>
-						<?php if ( $webagency_cats ) : ?>
-							<span aria-hidden="true">·</span>
-							<span><?php echo esc_html( $webagency_cats[0]->name ); ?></span>
-						<?php endif; ?>
-					</p>
-					<h3 class="card__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
-					<p class="card__text"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 20 ) ); ?></p>
-					<div class="card__footer">
-						<span class="text-sm text-muted"><?php esc_html_e( 'Read article', 'webagency' ); ?></span>
-						<span class="card__arrow"><?php webagency_icon( 'arrow-up-right' ); ?></span>
-					</div>
-				</article>
-			<?php endwhile; ?>
-			<?php wp_reset_postdata(); ?>
+				get_template_part( 'template-parts/cards/post-card' );
+			endwhile;
+			wp_reset_postdata();
+			?>
 		</div>
 	</div>
 </section>

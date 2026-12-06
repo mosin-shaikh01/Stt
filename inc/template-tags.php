@@ -18,6 +18,7 @@ function webagency_get_icon( $name, $class = '' ) {
 	$paths = array(
 		'arrow-up-right' => '<path d="M7 17 17 7M8 7h9v9"/>',
 		'arrow-right'    => '<path d="M5 12h14M13 6l6 6-6 6"/>',
+		'arrow-left'     => '<path d="M19 12H5M11 6l-6 6 6 6"/>',
 		'arrow-up'       => '<path d="M12 19V5M6 11l6-6 6 6"/>',
 		'arrow-down'     => '<path d="M12 5v14M6 13l6 6 6-6"/>',
 		'sparkle'        => '<path d="M12 3c.6 5.4 3.6 8.4 9 9-5.4.6-8.4 3.6-9 9-.6-5.4-3.6-8.4-9-9 5.4-.6 8.4-3.6 9-9Z"/>',
@@ -33,6 +34,9 @@ function webagency_get_icon( $name, $class = '' ) {
 		'phone'          => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
 		'check'          => '<path d="m5 12 5 5L20 7"/>',
 		'chevron-down'   => '<path d="m6 9 6 6 6-6"/>',
+		'search'         => '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+		'link'           => '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
+		'clock'          => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
 		'map-pin'        => '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
 		// Social (simple stroke drawings that match the set above).
 		'linkedin'       => '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.25v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/>',

@@ -247,13 +247,20 @@ function webagency_archive_intro( $post_type ) {
  * Menu highlighting on service and project views.
  *
  * WordPress marks the posts page ("Blog") as current_page_parent on every
- * custom post type view. On services and work views, drop that and mark the
- * menu item that links to the matching archive (/services/ or /work/) instead.
+ * custom post type view, and on search results and 404s. Drop it there, and on
+ * services and work views mark the menu item that links to the matching archive
+ * (/services/ or /work/) instead.
  *
  * @param WP_Post[] $items Menu items.
  * @return WP_Post[]
  */
 function webagency_cpt_menu_highlight( $items ) {
+	if ( is_search() || is_404() ) {
+		foreach ( $items as $item ) {
+			$item->classes = array_values( array_diff( (array) $item->classes, array( 'current_page_parent' ) ) );
+		}
+		return $items;
+	}
 	if ( is_singular( array( 'service', 'portfolio' ) ) || is_post_type_archive( array( 'service', 'portfolio' ) ) || is_tax( 'portfolio_category' ) ) {
 		$type    = ( is_singular( 'service' ) || is_post_type_archive( 'service' ) ) ? 'service' : 'portfolio';
 		$archive = untrailingslashit( (string) get_post_type_archive_link( $type ) );

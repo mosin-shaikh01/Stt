@@ -30,6 +30,7 @@ $webagency_includes = array(
 	'home',
 	'contact-form-7',
 	'portfolio',
+	'blog',
 );
 
 foreach ( $webagency_includes as $webagency_file ) {
