@@ -243,3 +243,21 @@
 .cursor.is-down .cursor__ring-inner {
 	transform: scale(0.8);
 }
+
+/* [data-clip] start states (motion.js wipes them open). */
+.motion-ok [data-clip],
+.motion-ok [data-clip="up"] {
+	clip-path: inset(100% 0 0 0);
+}
+
+.motion-ok [data-clip="down"] {
+	clip-path: inset(0 0 100% 0);
+}
+
+.motion-ok [data-clip="left"] {
+	clip-path: inset(0 100% 0 0);
+}
+
+.motion-ok [data-clip="right"] {
+	clip-path: inset(0 0 0 100%);
+}

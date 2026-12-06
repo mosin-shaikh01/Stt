@@ -46,25 +46,9 @@ $webagency_archive = get_post_type_archive_link( 'service' );
 			while ( $webagency_services->have_posts() ) :
 				$webagency_services->the_post();
 				++$webagency_i;
-				$webagency_timeline = (string) webagency_field( 'service_timeline' );
-				?>
-				<article class="card card--glow home-services__card">
-					<div class="home-services__top">
-						<span class="card__icon"><?php webagency_icon( (string) webagency_field( 'service_icon', null, 'code' ) ); ?></span>
-						<span class="card__index"><?php echo esc_html( sprintf( '%02d', $webagency_i ) ); ?></span>
-					</div>
-					<h3 class="card__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
-					<p class="card__text"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 22 ) ); ?></p>
-					<div class="card__footer">
-						<?php if ( '' !== $webagency_timeline ) : ?>
-							<span class="tag"><?php echo esc_html( $webagency_timeline ); ?></span>
-						<?php else : ?>
-							<span></span>
-						<?php endif; ?>
-						<span class="card__arrow"><?php webagency_icon( 'arrow-up-right' ); ?></span>
-					</div>
-				</article>
-			<?php endwhile; ?>
+				get_template_part( 'template-parts/cards/service-card', null, array( 'index' => $webagency_i ) );
+			endwhile;
+			?>
 			<?php wp_reset_postdata(); ?>
 		</div>
 	</div>

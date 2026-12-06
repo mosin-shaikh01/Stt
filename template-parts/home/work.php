@@ -49,36 +49,18 @@ $webagency_archive = get_post_type_archive_link( 'portfolio' );
 				while ( $webagency_work->have_posts() ) :
 					$webagency_work->the_post();
 					++$webagency_n;
-					$webagency_terms = get_the_terms( get_the_ID(), 'portfolio_category' );
-					$webagency_year  = (string) webagency_field( 'project_year' );
 					?>
 					<li class="home-work__item">
-						<article class="work-card">
-							<a class="work-card__media" href="<?php the_permalink(); ?>" data-cursor="<?php esc_attr_e( 'View', 'webagency' ); ?>" tabindex="-1" aria-hidden="true">
-								<?php
-								if ( has_post_thumbnail() ) {
-									the_post_thumbnail( 'webagency-wide', array( 'sizes' => '(min-width: 60em) 55vw, 85vw', 'alt' => '' ) );
-								}
-								?>
-								<span class="work-card__num"><?php echo esc_html( sprintf( '%02d', $webagency_n ) ); ?></span>
-							</a>
-							<div class="work-card__body">
-								<div>
-									<h3 class="work-card__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
-									<p class="work-card__text"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 16 ) ); ?></p>
-								</div>
-								<ul class="tag-list work-card__tags">
-									<?php if ( $webagency_terms && ! is_wp_error( $webagency_terms ) ) : ?>
-										<?php foreach ( array_slice( $webagency_terms, 0, 2 ) as $webagency_term ) : ?>
-											<li><span class="tag"><?php echo esc_html( $webagency_term->name ); ?></span></li>
-										<?php endforeach; ?>
-									<?php endif; ?>
-									<?php if ( '' !== $webagency_year ) : ?>
-										<li><span class="tag tag--solid"><?php echo esc_html( $webagency_year ); ?></span></li>
-									<?php endif; ?>
-								</ul>
-							</div>
-						</article>
+						<?php
+						get_template_part(
+							'template-parts/cards/work-card',
+							null,
+							array(
+								'num'   => $webagency_n,
+								'sizes' => '(min-width: 60em) 55vw, 85vw',
+							)
+						);
+						?>
 					</li>
 				<?php endwhile; ?>
 				<?php wp_reset_postdata(); ?>

@@ -429,18 +429,19 @@
 	opacity: 0.35;
 }
 
-.home-services__grid {
+.home-services__grid,
+.services-grid {
 	display: grid;
 	gap: var(--space-5);
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
 }
 
-.home-services__card {
+.service-card {
 	min-height: 23rem;
 	gap: var(--space-5);
 }
 
-.home-services__top {
+.service-card__top {
 	display: flex;
 	align-items: flex-start;
 	justify-content: space-between;
@@ -448,7 +449,7 @@
 	padding-bottom: var(--space-8);
 }
 
-.home-services__card .card__title {
+.service-card .card__title {
 	font-size: clamp(1.35rem, 1.1rem + 0.6vw, 1.6rem);
 	text-wrap: balance;
 }

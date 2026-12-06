@@ -22,6 +22,8 @@
  *   .marquee--animate                                   speeds up with scroll velocity
  *   data-horizontal + data-horizontal-track             pinned sideways scroll (>= 60em)
  *   data-scrub-line                                     line draws in with the scroll
+ *   data-clip="up|down|left|right"                      image frame wipes open (clip-path);
+ *                                                       its <img> settles from a zoom
  *
  * Public API: window.webagency.lenis, .ready (Promise, resolves when the preloader
  * or entry transition is done) and the 'webagency:ready' event on document.
@@ -651,6 +653,31 @@
 		});
 	}
 
+	/*
+	 * [data-clip]: the element wipes open with clip-path (up = from the bottom
+	 * edge, left = from the left edge, ...). Its image settles from a slight
+	 * zoom unless the image has its own parallax (data-speed).
+	 */
+	var clipFrom = {
+		up: 'inset(100% 0% 0% 0%)',
+		down: 'inset(0% 0% 100% 0%)',
+		left: 'inset(0% 100% 0% 0%)',
+		right: 'inset(0% 0% 0% 100%)'
+	};
+
+	function initClips() {
+		gsap.utils.toArray('[data-clip]').forEach(function (el) {
+			var from = clipFrom[el.getAttribute('data-clip')] || clipFrom.up;
+			var st = { trigger: el, start: 'top 85%', once: true };
+			// No clearProps: the CSS start state would hide it again.
+			gsap.fromTo(el, { clipPath: from }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: st });
+			var img = el.querySelector('img');
+			if (img && !img.hasAttribute('data-speed')) {
+				gsap.fromTo(img, { scale: 1.2 }, { scale: 1, duration: 1.8, ease: 'expo.out', clearProps: 'transform', scrollTrigger: st });
+			}
+		});
+	}
+
 	/* [data-scrub-line]: a line that draws itself (scaleX) as its section scrolls by. */
 	function initScrubLines() {
 		gsap.utils.toArray('[data-scrub-line]').forEach(function (el) {
@@ -688,6 +715,7 @@
 			// Pins first, so triggers further down account for the pin spacing.
 			safe('horizontal', initHorizontal);
 			safe('reveals', initReveals);
+			safe('clips', initClips);
 			safe('scrub-lines', initScrubLines);
 			safe('splits', initSplits);
 			safe('parallax', initParallax);

@@ -38,7 +38,7 @@ function webagency_enqueue_style( $handle, $relative, $deps = array() ) {
  */
 function webagency_enqueue_assets() {
 	// CSS layers, loaded in order (files are added in later phases).
-	$styles = array( 'tokens', 'base', 'layout', 'components', 'sections', 'motion' );
+	$styles = array( 'tokens', 'base', 'layout', 'components', 'sections', 'archive', 'motion' );
 	$prev   = array();
 	foreach ( $styles as $name ) {
 		$handle = 'webagency-' . $name;
@@ -58,7 +58,7 @@ function webagency_enqueue_assets() {
 	wp_register_script( 'gsap', $vendor . 'gsap/gsap.min.js', array(), '3.15.1', $defer );
 	wp_register_script( 'gsap-scrolltrigger', $vendor . 'gsap/ScrollTrigger.min.js', array( 'gsap' ), '3.15.1', $defer );
 	wp_register_script( 'gsap-splittext', $vendor . 'gsap/SplitText.min.js', array( 'gsap' ), '3.15.1', $defer );
-	wp_register_script( 'gsap-flip', $vendor . 'gsap/Flip.min.js', array( 'gsap' ), '3.15.1', $defer ); // Enqueued by the portfolio filter (Phase 5).
+	wp_register_script( 'gsap-flip', $vendor . 'gsap/Flip.min.js', array( 'gsap' ), '3.15.1', $defer ); // Enqueued on the portfolio archive (inc/portfolio.php).
 	wp_register_script( 'lenis', $vendor . 'lenis/lenis.min.js', array(), '1.3.30', $defer );
 
 	wp_enqueue_style( 'lenis' );

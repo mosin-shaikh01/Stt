@@ -29,6 +29,7 @@ $webagency_includes = array(
 	'admin-notices',
 	'home',
 	'contact-form-7',
+	'portfolio',
 );
 
 foreach ( $webagency_includes as $webagency_file ) {

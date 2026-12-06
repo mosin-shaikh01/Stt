@@ -6,12 +6,12 @@
 - Brand assets (outside the repo): `C:\xampp\htdocs\stt\design\` contains `STT-logo.jpg`, `Switch To Techs New logo.jpg` and `fav-logo.jpg`
 
 ## Current status
-- **Current phase:** 5, Services and Portfolio. **State:** not started
-- **Last session:** 2026-12-06. Phase 4 done (home page, 9 sections with ACF toggles), plus, at the user’s request, the Contact template with Contact Form 7 (pulled forward from Phase 7) and real Pexels photos for all demo content.
+- **Current phase:** 6, Blog. **State:** not started
+- **Last session:** 2026-12-06. Phase 5 done: services archive/single, portfolio archive + category pages with the GSAP Flip filter, case-study single.
 
 ## Next steps (start here)
-- [ ] Phase 5: `archive-service.php`, `single-service.php` (tagline, features list via `webagency_field_lines()`, process via `webagency_field_rows( 'service_step', 4, array( 'title', 'text' ) )`, related projects), `archive-portfolio.php` + `taxonomy-portfolio_category.php` with the GSAP Flip filter (register `gsap-flip` is already done), `single-portfolio.php` case study (hero, meta, challenge/approach, results, gallery with clip reveals, testimonial via `testimonial_project`, next project).
-- [ ] Phase 5: reuse `.work-card` (sections.css) and `.card--glow` service cards from the home page; put new styles in `sections.css` or a new `archive.css`.
+- [ ] Phase 6: `home.php` (posts page), `archive.php`, `search.php`, `single.php` (+ comments template, `comments.php`), `sidebar.php` (`sidebar-1`), pagination, `404.php`. Reuse `template-parts/page-hero.php` for the listing heroes and `.card` + `.home-posts` card styles from the home page.
+- [ ] Phase 6: `index.php` is still the placeholder fallback; replace it with a proper generic loop.
 
 ## Session rules (every phase)
 1. Read this file first, then run `git pull`.
@@ -50,7 +50,7 @@
   - [x] Demo content locally via `C:
 mpp\htdocs\stt	ools\demo-content.php` (outside the repo) and menus assigned to Primary / Footer / Social
 - [x] **Phase 4: Home page**: `front-page.php` + `template-parts/home/{hero,marquee,about,services,work,process,stats,testimonials,posts}.php`, `inc/home.php` (defaults/helpers), `acf-json/group_webagency_home.json`, `assets/css/sections.css`, motion.js `data-horizontal` pin + `data-scrub-line`
-- [ ] **Phase 5: Services and Portfolio**: archives, singles, Flip filter, case-study layout
+- [x] **Phase 5: Services and Portfolio**: `archive-service.php`, `single-service.php`, `archive-portfolio.php`, `taxonomy-portfolio_category.php`, `single-portfolio.php`; `inc/portfolio.php` (queries, gallery split, next project, archive intros, menu highlight); `template-parts/page-hero.php`, `template-parts/cards/{work-card,service-card}.php` (home sections now use them); `assets/css/archive.css`; `assets/js/work-filter.js` (Flip); motion.js `data-clip`
 - [ ] **Phase 6: Blog**: index/archive/search/single, comments, sidebar, pagination, 404
 - [ ] **Phase 7: About/Team and Contact**: About template (story, values, team grid). Contact is already done (template-contact.php + CF7, see decisions); Phase 7 only polishes it (map, FAQ if wanted).
 - [ ] **Phase 8: QA and release**: debug log, Theme Check, Lighthouse, accessibility/keyboard, reduced motion, ACF-off test, screenshot, `.pot`, tag v1.0.0
@@ -93,6 +93,11 @@ mpp\htdocs\stt	ools\demo-content.php` (outside the repo) and menus assigned to P
 - 2026-12-06 (user request): forms use **Contact Form 7** instead of the planned custom AJAX form (`inc/contact-form.php` is dropped). `inc/contact-form-7.php`: CF7 CSS off (theme styles in sections.css), no autop, JS only on pages with a form, submit rendered as the theme button. The contact page form is picked in Customizer → Theme Options → Contact details (`webagency_contact_form`, default the first form). `page-templates/template-contact.php` hides the footer CTA band.
 - 2026-12-06 (user request): demo photos come from the **Pexels API**. The key is stored only in `C:
 mpp\htdocs\stt	ools\.pexels-key` (outside the repo, never commit it). Credits are each attachment’s caption (“Photo by X on Pexels”) and `_pexels_photographer` meta.
+- 2026-12-06 (Phase 5): /work/ and /work-category/<slug>/ load every project (`webagency_portfolio_limit()`, default 100, no pagination). Category pages render all projects too, with the ones outside the category `hidden`, so the filter links are real links (work without JS) and `work-filter.js` filters in place with GSAP Flip, `pushState`s the term URL, updates the title and an aria-live count, and restores on Back. Reduced motion or no Flip: instant switch.
+- 2026-12-06 (Phase 5): the case-study gallery is the first `[gallery]` shortcode in the project content (`webagency_project_gallery()`), pulled out and rendered as a 1 wide + 2 half grid with `data-clip` wipes; the rest of the content is the Overview. Block galleries are left in the content.
+- 2026-12-06 (Phase 5): related projects on a service come from a LIKE query on `project_services` (`"<id>"`); the case-study testimonial is the first testimonial whose `testimonial_project` is the project; next project = next older, wrapping to the newest.
+- 2026-12-06 (Phase 5): result values feed `data-count` with non-digits stripped (`+65%` counts 0→65 keeping prefix/suffix). Project accent colour (`project_accent`) tints the case-study hero glow via `--case-accent`.
+- 2026-12-06 (Phase 5): WordPress marks Blog as `current_page_parent` on CPT views; `webagency_cpt_menu_highlight()` removes that and marks the Services/Work item instead.
 
 ## Known issues / TODO
 - Phase 1 visuals were checked by rendering the styleguide through a read-only WP bootstrap (theme switched via filters only, no DB writes) at 1440px and 390px. The user has since checked the styleguide in a real browser with the theme active: approved.
@@ -105,7 +110,9 @@ mpp\htdocs\stt`. Creating it takes ~6 minutes (image sizes).
 - WP-CLI is at `C:	ools\wp-cli\wp-cli.phar`; run it as `C:
 mpp\php\php.exe C:/tools/wp-cli/wp-cli.phar …` from `C:
 mpp\htdocs\stt`.
-- Until Phases 5–7 add templates, /services/, /work/, About and Blog still render through the placeholder `index.php`.
+- Until Phases 6–7 add templates, About and Blog still render through the placeholder `index.php`.
+- Phase 5 was verified in headless Edge (puppeteer-core) at 1440px and 390px on /services/, a service, /work/, a category and a case study: no console errors, no horizontal overflow, nothing left hidden after scrolling; filter click → URL/title/count update, Back restores. PHP rendered with WP_DEBUG on (scratch script, wp-config untouched): no notices. The Chrome extension was not connected, so please check the Flip animation and clip reveals by hand.
+- Full-page screenshots show a lighter band about two viewports tall at the top: that is the fixed grain overlay (`inset: -50%`) in the capture, not a layout bug.
 - Second demo step: `tools/demo-images-home.php` (Pexels photos, home fields, CF7 “Project enquiry” form, Contact page template). The form has `demo_mode: on` in its Additional Settings, so it reports success without sending mail; remove that line once SMTP works. The user will test the form on staging after development is complete, so leave it as is until then. The default “Hello world!” post was moved to the trash.
 - XAMPP has no mail server. Real CF7 sending needs WP Mail SMTP (or Mailpit locally).
 
