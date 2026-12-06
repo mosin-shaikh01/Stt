@@ -41,6 +41,18 @@
 	--c-text-muted: #a1a1a1; /* 8.0:1 on #000 */
 	--c-text-subtle: #7c7c7c; /* 5.0:1 on #000, 4.5:1 on surface-2 (#111); meta text only */
 	--c-overlay: rgba(0, 0, 0, 0.72);
+	--c-tint: rgba(255, 255, 255, 0.03);          /* faint fill on pills and toggles */
+	--c-border-hover: rgba(255, 255, 255, 0.28);  /* form fields on hover */
+	--c-header-bg: rgba(0, 0, 0, 0.62);           /* scrolled header */
+	--c-glass: rgb(10 10 10 / 0.6);               /* frosted chips */
+	--c-glass-strong: rgb(10 10 10 / 0.75);       /* frosted cards over images */
+	--c-prose: #d4d4d4;                           /* long-form body text */
+	--c-stroke-faint: rgba(255, 255, 255, 0.28);  /* outlined 404 */
+	--c-wordmark-from: rgba(255, 255, 255, 0.16);
+	--c-wordmark-to: rgba(255, 255, 255, 0.02);
+	--c-cursor-ring: rgba(255, 255, 255, 0.4);
+	--c-cursor-fill: rgba(255, 255, 255, 0.08);
+	--c-on-brand: #fff;                           /* text on the brand gradient, both themes */
 
 	/* ---------- Semantic ---------- */
 	--c-accent: var(--c-cyan-400);
@@ -144,6 +156,57 @@
 	--z-cursor: 900;
 	--z-grain: 950;
 	--z-preloader: 1000;
+}
+
+/*
+ * Light theme. Dark is the default; the header toggle sets data-theme="light"
+ * on <html> (saved in localStorage "wa-theme", applied before first paint by
+ * webagency_boot_script()). The bright "-400" brand shades are swapped for
+ * deeper ones so text and links keep AA contrast on white. The gradients are
+ * declared on :root above, so they pick up these values automatically.
+ */
+:root[data-theme="light"] {
+	color-scheme: light;
+
+	--c-cyan-300: #0f766e;
+	--c-cyan-400: #0e7490;   /* 5.4:1 on #fff */
+	--c-blue-400: #2563eb;   /* 5.2:1 */
+	--c-violet-400: #7c3aed; /* 5.7:1 */
+	--c-lavender: #6d28d9;
+
+	--c-bg: #fff;
+	--c-surface-1: #fafafa;
+	--c-surface-2: #f4f4f5;
+	--c-surface-3: #e9e9ec;
+	--c-border: rgba(0, 0, 0, 0.09);
+	--c-border-strong: rgba(0, 0, 0, 0.18);
+	--c-stroke: rgba(0, 0, 0, 0.4);
+	--c-text: #0a0a0a;
+	--c-text-muted: #525252;  /* 7.8:1 on #fff */
+	--c-text-subtle: #6b6b6b; /* 5.3:1 on #fff, 4.8:1 on surface-2 */
+	--c-overlay: rgba(255, 255, 255, 0.8);
+
+	--c-selection: rgba(59, 130, 246, 0.25);
+	--c-success: #047857;
+	--c-warning: #b45309;
+	--c-error: #dc2626;
+
+	--c-tint: rgba(0, 0, 0, 0.03);
+	--c-border-hover: rgba(0, 0, 0, 0.3);
+	--c-header-bg: rgba(255, 255, 255, 0.72);
+	--c-glass: rgb(255 255 255 / 0.7);
+	--c-glass-strong: rgb(255 255 255 / 0.85);
+	--c-prose: #333;
+	--c-stroke-faint: rgba(0, 0, 0, 0.16);
+	--c-wordmark-from: rgba(0, 0, 0, 0.12);
+	--c-wordmark-to: rgba(0, 0, 0, 0.015);
+	--c-cursor-ring: rgba(0, 0, 0, 0.4);
+	--c-cursor-fill: rgba(0, 0, 0, 0.06);
+
+	--shadow-card: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 20px 40px -24px rgba(15, 23, 42, 0.25);
+	--glow-cyan: 0 0 40px -10px rgba(14, 116, 144, 0.45);
+	--glow-violet: 0 0 48px -10px rgba(124, 58, 237, 0.45);
+	--glow-brand: 0 10px 40px -14px rgba(37, 99, 235, 0.5);
 }
 
 @media (prefers-reduced-motion: reduce) {

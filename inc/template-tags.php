@@ -32,6 +32,8 @@ function webagency_get_icon( $name, $class = '' ) {
 		'globe'          => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
 		'mail'           => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
 		'phone'          => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+		'sun'            => '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+		'moon'           => '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>',
 		'check'          => '<path d="m5 12 5 5L20 7"/>',
 		'chevron-down'   => '<path d="m6 9 6 6 6-6"/>',
 		'search'         => '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
@@ -187,11 +189,13 @@ function webagency_site_logo( $class = '' ) {
 		return;
 	}
 
+	// Both variants are printed; components.css shows the one for the active theme (dark is the default).
 	printf(
-		'<a href="%1$s" class="%2$s" rel="home"><img src="%3$s" alt="%4$s" width="878" height="184"></a>',
+		'<a href="%1$s" class="%2$s" rel="home"><img class="site-logo__img site-logo__img--dark" src="%3$s" alt="%5$s" width="878" height="184"><img class="site-logo__img site-logo__img--light" src="%4$s" alt="" width="878" height="184"></a>',
 		esc_url( home_url( '/' ) ),
 		esc_attr( $classes ),
 		esc_url( webagency_logo_url( 'dark' ) ),
+		esc_url( webagency_logo_url( 'light' ) ),
 		esc_attr( get_bloginfo( 'name', 'display' ) )
 	);
 }

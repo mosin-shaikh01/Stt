@@ -195,7 +195,7 @@
 	place-items: center;
 	height: 100%;
 	background: var(--gradient-brand-diag);
-	color: #fff;
+	color: var(--c-on-brand);
 	font-family: var(--font-display);
 	font-size: var(--fs-display);
 	font-weight: var(--fw-display-heavy);
@@ -403,7 +403,7 @@
 	margin-bottom: var(--space-2);
 	border-radius: 50%;
 	background: var(--gradient-brand);
-	color: #fff;
+	color: var(--c-on-brand);
 	box-shadow: var(--glow-brand);
 }
 

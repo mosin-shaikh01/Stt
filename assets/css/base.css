@@ -329,6 +329,11 @@ pre {
 	background-size: 220px 220px;
 }
 
+[data-theme="light"] .has-grain::after {
+	opacity: 0.045;
+	filter: invert(1);
+}
+
 @media (prefers-reduced-motion: no-preference) {
 	.has-grain::after {
 		animation: grain-shift 1.2s steps(6) infinite;

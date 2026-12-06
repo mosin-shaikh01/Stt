@@ -84,7 +84,7 @@
 	padding: 0.6em 1.1em;
 	border: 1px solid var(--c-border-strong);
 	border-radius: var(--radius-pill);
-	background: rgb(10 10 10 / 0.6);
+	background: var(--c-glass);
 	backdrop-filter: blur(8px);
 	letter-spacing: 0.08em;
 }
@@ -162,7 +162,7 @@
 	padding: var(--space-5) var(--space-6);
 	border: 1px solid var(--c-border-strong);
 	border-radius: var(--radius-lg);
-	background: rgb(10 10 10 / 0.75);
+	background: var(--c-glass-strong);
 	backdrop-filter: blur(14px);
 	box-shadow: var(--shadow-card);
 }
@@ -398,7 +398,7 @@
 	height: 1.75rem;
 	border-radius: 50%;
 	background: var(--gradient-brand);
-	color: #fff;
+	color: var(--c-on-brand);
 }
 
 .home-about__check svg {
@@ -1046,7 +1046,7 @@ a.contact-info__item:hover {
 .wpcf7 .wpcf7-list-item input:checked + .wpcf7-list-item-label {
 	border-color: transparent;
 	background: var(--gradient-brand);
-	color: #fff;
+	color: var(--c-on-brand);
 }
 
 .wpcf7 .wpcf7-list-item input:focus-visible + .wpcf7-list-item-label {

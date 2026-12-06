@@ -104,7 +104,7 @@ function webagency_fallback_favicon() {
 	printf( '<link rel="icon" href="%s" type="image/svg+xml">' . "\n", esc_url( $img . 'favicon.svg' ) );
 	printf( '<link rel="icon" href="%s" sizes="32x32" type="image/png">' . "\n", esc_url( $img . 'favicon-32.png' ) );
 	printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( $img . 'apple-touch-icon.png' ) );
-	echo '<meta name="theme-color" content="#000000">' . "\n";
+	echo '<meta name="theme-color" content="#000000" data-theme-color>' . "\n";
 }
 add_action( 'wp_head', 'webagency_fallback_favicon', 2 );
 
@@ -115,6 +115,8 @@ add_action( 'wp_head', 'webagency_fallback_favicon', 2 );
  *   motion-ok        CSS may hide [data-reveal] / [data-split] until motion.js shows them
  *   show-preloader   first page view of the browser session
  *   is-entering      arrived through a page transition: the overlay starts closed
+ * It also sets data-theme="light" on <html> when the visitor chose the light theme
+ * (localStorage "wa-theme"; dark is the default), so there is no flash of the dark theme.
  * If motion.js has not added motion-ready after 4s (blocked or failed), the
  * classes are removed again so all content is visible.
  */
@@ -123,6 +125,7 @@ function webagency_boot_script() {
 <script>
 (function(d,w){var h=d.documentElement,c=['has-js'],s;
 h.classList.remove('no-js');
+try{if(w.localStorage.getItem('wa-theme')==='light'){h.setAttribute('data-theme','light');}}catch(e){}
 if(!(w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches)){c.push('motion-ok');
 try{s=w.sessionStorage;if(s.getItem('wa-transition')){c.push('is-entering');s.removeItem('wa-transition');}else if(!s.getItem('wa-visited')){c.push('show-preloader');}s.setItem('wa-visited','1');}catch(e){}}
 c.forEach(function(k){h.classList.add(k);});

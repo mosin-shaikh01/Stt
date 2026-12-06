@@ -162,7 +162,7 @@
 	border: 0;
 	border-radius: 50%;
 	background: var(--gradient-brand);
-	color: #fff;
+	color: var(--c-on-brand);
 	cursor: pointer;
 	transform: translateY(-50%);
 	transition: filter var(--dur-fast) var(--ease-out);
@@ -408,7 +408,7 @@
 }
 
 .post-content :is(p, li) {
-	color: #d4d4d4;
+	color: var(--c-prose);
 }
 
 .post-content p {
@@ -724,7 +724,7 @@
 }
 
 .comment__text {
-	color: #d4d4d4;
+	color: var(--c-prose);
 	font-size: var(--fs-base);
 }
 
@@ -862,7 +862,7 @@
 .error-404__code {
 	margin: 0 0 calc(var(--space-6) * -1);
 	color: transparent;
-	-webkit-text-stroke: 2px rgba(255, 255, 255, 0.28);
+	-webkit-text-stroke: 2px var(--c-stroke-faint);
 	font-family: var(--font-display);
 	font-size: clamp(7rem, 3rem + 20vw, 20rem);
 	font-weight: var(--fw-display-heavy);

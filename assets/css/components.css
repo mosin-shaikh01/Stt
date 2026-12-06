@@ -135,14 +135,14 @@
 }
 
 .btn--primary:hover {
-	--btn-fg: var(--c-text);
+	--btn-fg: var(--c-on-brand);
 	box-shadow: var(--glow-brand);
 }
 
 /* Gradient: brand gradient pill. */
 .btn--gradient {
 	--btn-bg: var(--gradient-brand);
-	--btn-fg: var(--c-text);
+	--btn-fg: var(--c-on-brand);
 	--btn-fill: var(--c-text);
 }
 
@@ -233,7 +233,7 @@
 	aspect-ratio: 1;
 	border-radius: 50%;
 	background: var(--gradient-brand-diag);
-	color: var(--c-text);
+	color: var(--c-on-brand);
 	font-family: var(--font-display);
 	font-size: var(--fs-md);
 	font-weight: var(--fw-display);
@@ -245,7 +245,7 @@
 }
 
 .btn-orb:hover {
-	color: var(--c-text);
+	color: var(--c-on-brand);
 	transform: scale(1.06);
 	box-shadow: var(--glow-cyan), var(--glow-violet);
 }
@@ -676,7 +676,7 @@ textarea {
 .input:hover,
 .textarea:hover,
 .select:hover {
-	border-color: rgba(255, 255, 255, 0.28);
+	border-color: var(--c-border-hover);
 }
 
 .input:focus,
@@ -889,6 +889,16 @@ textarea {
 .site-logo svg {
 	width: auto;
 	height: var(--logo-h, 2.75rem);
+}
+
+/* Bundled logo: logo-dark.svg on the dark theme, the original colours on light. */
+.site-logo__img--light,
+[data-theme="light"] .site-logo__img--dark {
+	display: none;
+}
+
+[data-theme="light"] .site-logo__img--light {
+	display: inline;
 }
 
 /* =========================================================

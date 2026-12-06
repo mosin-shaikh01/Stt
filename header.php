@@ -55,6 +55,11 @@ $webagency_contact = webagency_contact_info();
 				)
 			);
 			?>
+			<button class="theme-toggle" type="button" aria-pressed="false" data-theme-toggle title="<?php esc_attr_e( 'Switch to light theme', 'webagency' ); ?>" data-title-light="<?php esc_attr_e( 'Switch to light theme', 'webagency' ); ?>" data-title-dark="<?php esc_attr_e( 'Switch to dark theme', 'webagency' ); ?>">
+				<span class="screen-reader-text"><?php esc_html_e( 'Light theme', 'webagency' ); ?></span>
+				<span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true"><?php webagency_icon( 'sun' ); ?></span>
+				<span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true"><?php webagency_icon( 'moon' ); ?></span>
+			</button>
 			<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
 				<span class="menu-toggle__label" data-open="<?php esc_attr_e( 'Menu', 'webagency' ); ?>" data-close="<?php esc_attr_e( 'Close', 'webagency' ); ?>"><?php esc_html_e( 'Menu', 'webagency' ); ?></span>
 				<span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>

@@ -1,9 +1,10 @@
 /**
- * WebAgency main: full-screen menu, dropdowns, header hide/show.
+ * WebAgency main: full-screen menu, dropdowns, header hide/show, theme toggle.
  *
  * No dependencies, so navigation keeps working if the motion stack fails to load.
  * Talks to motion.js through DOM events:
  *   webagency:menu  { open: boolean }  fired when the full-screen menu opens or closes
+ *   webagency:theme { light: boolean } fired when the visitor switches theme
  */
 (function () {
 	'use strict';
@@ -307,5 +308,67 @@
 		frame.appendChild(iframe);
 		frame.classList.add('is-loaded');
 		iframe.focus();
+	});
+
+	/* =========================================================
+	   [data-theme-toggle]: dark (default) / light theme.
+	   The boot script in <head> applies the saved choice before
+	   paint; this keeps the button state, <meta theme-color>
+	   and localStorage ("wa-theme") in step.
+	   ========================================================= */
+	var themeToggles = document.querySelectorAll('[data-theme-toggle]');
+	var themeMeta = document.querySelector('meta[data-theme-color]');
+
+	var syncTheme = function () {
+		var light = root.getAttribute('data-theme') === 'light';
+		Array.prototype.forEach.call(themeToggles, function (btn) {
+			btn.setAttribute('aria-pressed', light ? 'true' : 'false');
+			btn.title = btn.getAttribute(light ? 'data-title-dark' : 'data-title-light') || btn.title;
+		});
+		if (themeMeta) {
+			themeMeta.setAttribute('content', light ? '#ffffff' : '#000000');
+		}
+	};
+
+	var setTheme = function (light) {
+		var apply = function () {
+			if (light) {
+				root.setAttribute('data-theme', 'light');
+			} else {
+				root.removeAttribute('data-theme');
+			}
+			syncTheme();
+		};
+		try {
+			window.localStorage.setItem('wa-theme', light ? 'light' : 'dark');
+		} catch (err) {
+			// Storage blocked: the choice lasts for this page only.
+		}
+		// Cross-fade the whole page where supported; instant otherwise.
+		if (document.startViewTransition && !reduceMotion.matches) {
+			document.startViewTransition(apply);
+		} else {
+			apply();
+		}
+		emit('theme', { light: light });
+	};
+
+	syncTheme();
+	Array.prototype.forEach.call(themeToggles, function (btn) {
+		btn.addEventListener('click', function () {
+			setTheme(root.getAttribute('data-theme') !== 'light');
+		});
+	});
+
+	// Another tab changed the theme.
+	window.addEventListener('storage', function (e) {
+		if (e.key === 'wa-theme') {
+			if (e.newValue === 'light') {
+				root.setAttribute('data-theme', 'light');
+			} else {
+				root.removeAttribute('data-theme');
+			}
+			syncTheme();
+		}
 	});
 }());
