@@ -73,7 +73,7 @@ wp i18n make-pot . languages/webagency.pot --slug=webagency --domain=webagency -
 - `screenshot.jpg` shows the demo content, including Pexels photo #12899191 (Pexels licence). Demo photos are credited in each attachment's caption and are not shipped with the theme.
 
 ## Changelog
-- **Unreleased**: light theme with a header toggle (dark stays the default; the choice is saved per browser). Fix: the footer “Start a project” button label was invisible on hover.
+- **Unreleased**: theme author is Mosin Shaikh (style.css header, copyright notice). Light theme with a header toggle (dark stays the default; the choice is saved per browser). Fix: the footer “Start a project” button label was invisible on hover.
 - **1.0.0** (2026-12-06): first release. Design system, layout shell and motion, Services/Portfolio/Testimonials/Team, home, services and work, blog, About and Contact templates, QA pass.
 
 ## Development

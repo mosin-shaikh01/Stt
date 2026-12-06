@@ -1,9 +1,9 @@
 /*
 Theme Name:        WebAgency
 Theme URI:         https://github.com/mosin-shaikh01/Stt
-Author:            Switch To Techs
-Author URI:        https://github.com/mosin-shaikh01
-Description:       A full-black, motion-rich classic WordPress theme for web agencies. Smooth scroll, GSAP-powered reveals, Services & Portfolio post types, and ACF-editable sections.
+Author:            Mosin Shaikh
+Author URI:        https://www.linkedin.com/in/mosin-shaikh01s/
+Description:       A full-black, motion-rich classic WordPress theme for web agencies, with a light theme toggle. Smooth scroll, GSAP-powered reveals, Services & Portfolio post types, and ACF-editable sections.
 Version:           1.0.0
 Requires at least: 6.5
 Tested up to:      7.1
@@ -11,7 +11,12 @@ Requires PHP:      8.0
 License:           GNU General Public License v2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain:       webagency
-Tags:              dark, one-column, custom-logo, custom-menu, featured-images, portfolio, translation-ready
+Tags:              one-column, custom-logo, custom-menu, featured-images, portfolio, translation-ready
+
+WebAgency WordPress Theme, Copyright (C) 2026 Mosin Shaikh.
+WebAgency is distributed under the terms of the GNU GPL v2 or later.
+Bundled GSAP is under the GSAP Standard "no charge" licence, Lenis under MIT,
+Syne and Inter under the SIL OFL 1.1 (see assets/vendor/README.md and assets/fonts/).
 */
 
 /*
