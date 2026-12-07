@@ -73,7 +73,7 @@ wp i18n make-pot . languages/webagency.pot --slug=webagency --domain=webagency -
 - `screenshot.jpg` shows the demo content, including Pexels photo #12899191 (Pexels licence). Demo photos are credited in each attachment's caption and are not shipped with the theme.
 
 ## Changelog
-- **1.0.0** (2026-12-06): design system, layout shell and motion, Services/Portfolio/Testimonials/Team, home, services and work, blog, About and Contact templates, QA pass; meta description fallback; light theme with a header toggle (dark stays the default; the choice is saved per browser); fix for the invisible footer “Start a project” hover label; author Mosin Shaikh, copyright notice and `readme.txt`.
+- **1.0.0** (2026-12-06): design system, layout shell and motion, Services/Portfolio/Testimonials/Team, home, services and work, blog, About and Contact templates, QA pass; meta description fallback; light theme with a header toggle (dark stays the default; the choice is saved per browser); fix for the invisible footer “Start a project” hover label; author Mosin Shaikh, copyright notice and `readme.txt`; fix for the footer wordmark hidden under the bottom bar on mobile and tablet.
 
 ## Development
 The theme is built in phases. **Read [`progress.md`](progress.md) first.** It tracks the current phase, next steps and every decision.

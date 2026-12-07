@@ -7,7 +7,7 @@
 
 ## Current status
 - **Current phase:** all phases done. **State:** v1.0.0 released (tag `v1.0.0`)
-- **Updates after the Phase 8 QA (part of 1.0.0):** SEO meta description fallback, light/dark theme toggle, footer button fix, author/copyright and `readme.txt`, 2026-12-06. The user has more updates to make; they all stay in 1.0.0.
+- **Updates after the Phase 8 QA (part of 1.0.0):** SEO meta description fallback, light/dark theme toggle, footer button fix, author/copyright and `readme.txt`, 2026-12-06. Footer wordmark fix (parallax removed, it slid under the bottom bar on mobile/tablet), 2026-12-07. The user has more updates to make; they all stay in 1.0.0.
 - **Last release session:** 2026-12-06. Phase 8 done: QA pass (PHP notices, ACF off, browser sweep, keyboard, reduced motion, JS off, Lighthouse), fixes (contrast token, lazy images, 800w 16:9 size, badge text fit, editor styles, core CSS classes), screenshot, `.pot`, README, version 1.0.0.
 
 ## Next steps (start here)

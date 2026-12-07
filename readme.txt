@@ -53,6 +53,7 @@ It was made for personal use on one website. It registers its own post types and
 * Light theme with a header toggle; dark stays the default.
 * Fix: the footer "Start a project" button label was invisible on hover.
 * Author Mosin Shaikh, copyright notice and readme.txt.
+* Fix: the footer wordmark was hidden under the bottom bar on mobile and tablet.
 
 == Copyright ==
 

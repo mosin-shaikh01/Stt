@@ -105,7 +105,7 @@ $webagency_tagline = get_bloginfo( 'description', 'display' );
 			</div>
 		</div>
 
-		<p class="footer-wordmark container container--wide" aria-hidden="true" data-fit-text data-speed="-0.1"><?php echo esc_html( $webagency_name ); ?></p>
+		<p class="footer-wordmark container container--wide" aria-hidden="true" data-fit-text><?php echo esc_html( $webagency_name ); ?></p>
 	</div>
 
 	<div class="footer-bottom">
